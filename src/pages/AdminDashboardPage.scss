@@ -1,0 +1,423 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.admin-page {
+    padding: 36px 0 28px;
+
+    &__header {
+        margin-bottom: 22px;
+
+        h1 {
+            font-size: $text-2xl;
+            margin-bottom: 6px;
+        }
+
+        p {
+            color: $text-secondary;
+            max-width: 760px;
+        }
+    }
+
+    .admin-toast {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: $radius-md;
+        font-weight: 800;
+        margin-bottom: 18px;
+
+        &.is-success {
+            background: $color-success-soft;
+            color: #065f46;
+            border: 1.5px solid #34d399;
+        }
+
+        &.is-error {
+            background: $color-danger-soft;
+            color: #b91c1c;
+            border: 1.5px solid #fca5a5;
+        }
+    }
+
+    .admin-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 24px;
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: $radius-pill;
+            border: 1.5px solid $border-cool;
+            background: $bg-surface;
+            font-family: $font-heading;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: $text-secondary;
+
+            &.is-active {
+                background: linear-gradient(135deg, $color-primary, $color-aqua);
+                color: #ffffff;
+                border-color: transparent;
+                box-shadow: $shadow-md;
+            }
+        }
+    }
+
+    .admin-filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+
+        button {
+            padding: 7px 14px;
+            border-radius: $radius-pill;
+            border: 1px solid $border-light;
+            background: $bg-surface;
+            font-size: 0.8rem;
+            font-weight: 800;
+
+            &.is-active {
+                background: $text-ink;
+                color: #ffffff;
+            }
+        }
+    }
+
+    .admin-cards-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .admin-order-card {
+        background: $bg-surface;
+        border: 1.5px solid $border-light;
+        border-radius: $radius-md;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        box-shadow: $shadow-sm;
+
+        h3 {
+            font-size: 1.15rem;
+            margin: 8px 0 4px;
+        }
+
+        .call-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: $color-primary;
+            font-weight: 800;
+        }
+
+        .address-line {
+            font-size: 0.92rem;
+            color: $text-secondary;
+            margin-top: 3px;
+        }
+
+        &__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    }
+
+    .admin-promote-grid,
+    .admin-products-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 22px;
+
+        @include respond-md {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .admin-card-box {
+        background: $bg-surface;
+        border: 1.5px solid $border-cool;
+        border-radius: $radius-lg;
+        padding: 22px;
+        box-shadow: $shadow-sm;
+
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+        }
+    }
+
+    .admin-search-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: $bg-canvas;
+        border: 1.5px solid $border-light;
+        border-radius: $radius-sm;
+        padding: 0 12px;
+        height: 42px;
+        margin-bottom: 12px;
+
+        input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+            font-weight: 600;
+        }
+    }
+
+    .admin-user-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 360px;
+        overflow-y: auto;
+    }
+
+    .admin-user-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: $radius-sm;
+        border: 1.5px solid $border-light;
+        background: $bg-canvas;
+
+        strong {
+            display: block;
+            font-size: 0.94rem;
+        }
+
+        span {
+            font-size: 0.8rem;
+            color: $text-muted;
+        }
+
+        &.is-selected {
+            border-color: $color-primary;
+            background: $color-primary-soft;
+        }
+    }
+
+    .admin-promote-form {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+
+        .selected-user-pill {
+            background: $color-aqua-soft;
+            color: #0f766e;
+            padding: 9px 12px;
+            border-radius: $radius-sm;
+            font-size: 0.9rem;
+        }
+
+        .hint-text {
+            font-size: 0.88rem;
+            color: $text-muted;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            span {
+                font-size: 0.84rem;
+                font-weight: 800;
+            }
+
+            input,
+            select,
+            textarea {
+                padding: 10px 12px;
+                border-radius: $radius-sm;
+                border: 1.5px solid $border-light;
+                background: $bg-canvas;
+                font-weight: 600;
+                font-size: 0.94rem;
+            }
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+
+            @include respond-sm {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .promo-math-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: $bg-surface-alt;
+            border: 1.5px solid $border-cool;
+            padding: 12px 14px;
+            border-radius: $radius-sm;
+            color: $color-primary-dark;
+        }
+    }
+
+    .admin-ledger-card {
+        background: $bg-surface;
+        border: 1.5px solid $border-cool;
+        border-radius: $radius-lg;
+        padding: 20px;
+        margin-bottom: 18px;
+        box-shadow: $shadow-sm;
+
+        &__head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid $border-light;
+            margin-bottom: 14px;
+
+            h3 {
+                font-size: 1.15rem;
+            }
+
+            p {
+                font-size: 0.88rem;
+                color: $text-secondary;
+                margin-top: 3px;
+            }
+        }
+    }
+
+    .admin-inst-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .admin-inst-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 11px 14px;
+        border-radius: $radius-sm;
+        background: $bg-canvas;
+        border: 1px solid $border-light;
+        font-size: 0.9rem;
+
+        &.is-paid {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+        }
+
+        .utr-pill {
+            display: inline-block;
+            margin-left: 8px;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 9px;
+            border-radius: $radius-pill;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        &__btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            button {
+                padding: 7px 13px;
+                font-size: 0.82rem;
+            }
+        }
+    }
+
+    .admin-prod-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 520px;
+        overflow-y: auto;
+    }
+
+    .admin-prod-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        border: 1px solid $border-light;
+        border-radius: $radius-sm;
+        background: $bg-canvas;
+
+        strong {
+            display: block;
+            font-size: 0.94rem;
+        }
+
+        span {
+            font-size: 0.8rem;
+            color: $text-muted;
+        }
+
+        &__controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            input {
+                width: 66px;
+                height: 36px;
+                text-align: center;
+                border-radius: 8px;
+                border: 1.5px solid $border-cool;
+                font-weight: 800;
+            }
+
+            .del-btn {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                border: none;
+                background: $color-danger-soft;
+                color: $color-danger;
+                display: grid;
+                place-items: center;
+            }
+        }
+    }
+
+    .uploaded-ok {
+        color: #047857;
+        font-weight: 700;
+        word-break: break-all;
+    }
+
+    .admin-empty {
+        background: $bg-surface;
+        padding: 36px;
+        border-radius: $radius-md;
+        text-align: center;
+        color: $text-muted;
+        font-weight: 700;
+    }
+}

@@ -1,0 +1,62 @@
+// 100% Bright White + Electric Blue Studio Palette (Seamless Navbar, Body & Footer)
+$bg-canvas: #ffffff; // Pure Flagship White
+$bg-surface: #ffffff; // Crisp Card White
+$bg-surface-alt: #f0f7ff; // Cool Ice Blue Studio Tint
+$bg-glass: rgba(255, 255, 255, 0.86); // Frosted White-Blue Glass Navbar
+
+// Electric Blue & Cyan Glow Accents
+$color-primary: #0066ff; // Electric Royal Blue
+$color-primary-dark: #0047cc;
+$color-primary-soft: #e6f0ff;
+
+$color-aqua: #00b8d9; // Glowing Cyan Accent
+$color-aqua-soft: #e0f9ff;
+
+$color-cta: #0066ff; // High-Voltage Blue Primary CTA
+$color-cta-hover: #0047cc;
+$color-cta-soft: #e6f0ff;
+
+// Semantic Status Colors
+$color-success: #10b981;
+$color-success-soft: #d1fae5;
+$color-warning: #f59e0b;
+$color-warning-soft: #fef3c7;
+$color-danger: #ef4444;
+$color-danger-soft: #fee2e2;
+
+// High-Contrast Extra-Bold Typography Colors
+$text-ink: #071326; // Deep Electric Obsidian Ink
+$text-secondary: #2b3d59; // Strong Readable Blue-Slate
+$text-muted: #5a6f8f;
+
+// Borders & Glowing Blue Shadows
+$border-light: rgba(0, 102, 255, 0.12);
+$border-cool: rgba(0, 102, 255, 0.28);
+
+$shadow-sm: 0 4px 14px rgba(0, 102, 255, 0.07);
+$shadow-md: 0 14px 36px rgba(0, 102, 255, 0.11);
+$shadow-lg: 0 24px 56px rgba(0, 102, 255, 0.16);
+$shadow-glow: 0 0 28px rgba(0, 184, 217, 0.36), 0 0 14px rgba(0, 102, 255, 0.24);
+$shadow-cta: 0 12px 28px rgba(0, 102, 255, 0.34);
+
+// Radii & Layout
+$radius-sm: 12px;
+$radius-md: 18px;
+$radius-lg: 26px;
+$radius-pill: 9999px;
+
+$container-max: 1240px;
+
+// Bold Editorial Fonts
+$font-heading: 'Plus Jakarta Sans', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono: 'JetBrains Mono', monospace;
+
+// Fluid Extra-Bold Type Scale
+$text-xs: clamp(0.8rem, 0.78rem + 0.14vw, 0.875rem);
+$text-sm: clamp(0.9rem, 0.87rem + 0.18vw, 0.98rem);
+$text-base: clamp(1rem, 0.97rem + 0.22vw, 1.08rem);
+$text-lg: clamp(1.14rem, 1.08rem + 0.36vw, 1.32rem);
+$text-xl: clamp(1.45rem, 1.28rem + 0.75vw, 1.9rem);
+$text-2xl: clamp(2rem, 1.62rem + 1.6vw, 2.9rem);
+$text-hero: clamp(2.45rem, 1.9rem + 2.5vw, 4.1rem);

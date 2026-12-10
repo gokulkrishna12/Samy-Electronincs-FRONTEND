@@ -1,0 +1,300 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1.5px solid $border-light;
+    box-shadow: 0 6px 24px rgba(0, 102, 255, 0.06);
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+        gap: 16px;
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__logo {
+        width: 68px;
+        height: 54px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        flex-shrink: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+    }
+
+    &__brand-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__title {
+        font-family: $font-heading;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: $text-ink;
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+    }
+
+    &__subtitle {
+        font-family: $font-mono;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: $color-primary;
+    }
+
+    &__links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        @include respond-md {
+            position: fixed;
+            top: 68px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            flex-direction: column;
+            align-items: stretch;
+            padding: 20px 24px;
+            gap: 8px;
+            border-bottom: 2px solid $border-cool;
+            box-shadow: $shadow-lg;
+            transform: translateY(-130%);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+            &.is-open {
+                transform: translateY(0%);
+                opacity: 1;
+                pointer-events: auto;
+            }
+        }
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: $radius-pill;
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: $text-secondary;
+        transition: all 0.22s ease;
+
+        &:hover {
+            color: $color-primary;
+            background: $bg-surface-alt;
+        }
+
+        &.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, #0066ff 0%, #00b8d9 100%);
+            box-shadow: 0 6px 18px rgba(0, 102, 255, 0.28);
+        }
+
+        &--emi {
+            color: #006d80;
+            background: $color-aqua-soft;
+
+            &.active {
+                background: $color-aqua;
+                color: #ffffff;
+            }
+        }
+
+        &--admin {
+            color: $color-primary-dark;
+            background: $color-primary-soft;
+
+            &.active {
+                background: $color-primary;
+                color: #ffffff;
+            }
+        }
+    }
+
+    &__mobile-actions {
+        display: none;
+
+        @include respond-md {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 14px;
+            border-top: 1.5px solid $border-light;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    &__signin-btn {
+        padding: 9px 20px;
+        font-size: 0.88rem;
+
+        @include respond-md {
+            display: none;
+        }
+    }
+
+    &__user-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: $bg-surface-alt;
+        border: 1.5px solid $border-cool;
+        padding: 4px 6px 4px 13px;
+        border-radius: $radius-pill;
+
+        @include respond-md {
+            display: none;
+        }
+    }
+
+    &__user-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        line-height: 1.1;
+    }
+
+    &__user-name {
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: $text-ink;
+        max-width: 130px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__role-pill {
+        font-family: $font-mono;
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+
+        &.role-user {
+            color: $text-muted;
+        }
+
+        &.role-emi_user {
+            color: $color-aqua;
+        }
+
+        &.role-admin {
+            color: $color-primary;
+        }
+    }
+
+    &__logout-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: none;
+        background: #ffffff;
+        color: $color-danger;
+        display: grid;
+        place-items: center;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: $color-danger;
+            color: #ffffff;
+        }
+    }
+
+    &__toggle {
+        display: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 1.5px solid $border-cool;
+        background: $bg-surface-alt;
+        color: $color-primary;
+        place-items: center;
+
+        @include respond-md {
+            display: grid;
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        &__inner {
+            height: 56px;
+            gap: 8px;
+        }
+
+        &__brand {
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+
+            >div {
+                min-width: 0;
+                line-height: 1.15;
+            }
+
+            h1,
+            h2,
+            h3,
+            strong,
+            span:first-child {
+                font-size: 0.94rem;
+                line-height: 1.15;
+                white-space: nowrap;
+            }
+
+            p,
+            small,
+            span:last-child {
+                font-size: 0.64rem;
+                line-height: 1.15;
+                white-space: nowrap;
+            }
+        }
+
+        &__logo {
+            width: 44px;
+            height: 36px;
+            flex-shrink: 0;
+        }
+
+        &__menu-btn,
+        &__toggle,
+        button[aria-label*='menu' i] {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+        }
+    }
+}

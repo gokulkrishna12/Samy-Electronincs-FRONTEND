@@ -1,0 +1,68 @@
+@use 'tokens' as *;
+
+@mixin glass-panel($blur: 14px) {
+    background: $bg-glass;
+    backdrop-filter: blur($blur);
+    -webkit-backdrop-filter: blur($blur);
+    border-bottom: 1px solid rgba(186, 230, 253, 0.7);
+}
+
+@mixin card-3d-lift {
+    background: $bg-surface;
+    border: 1.5px solid $border-light;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-sm;
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: $shadow-lg;
+        border-color: $color-primary;
+    }
+}
+
+@mixin btn-shimmer {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 45%;
+        height: 100%;
+        background: linear-gradient(90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.38) 50%,
+                rgba(255, 255, 255, 0) 100%);
+        transform: translateX(-120%) skewX(-22deg);
+        pointer-events: none;
+    }
+
+    &:hover::after {
+        animation: shimmerSweep 0.75s ease forwards;
+    }
+}
+
+@mixin gradient-text {
+    background: linear-gradient(125deg, $color-primary 0%, $color-aqua 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@mixin respond-md {
+    @media (max-width: 900px) {
+        @content;
+    }
+}
+
+@mixin respond-sm {
+    @media (max-width: 600px) {
+        @content;
+    }
+}

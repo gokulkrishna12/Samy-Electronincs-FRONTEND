@@ -1,0 +1,236 @@
+@use '../styles/tokens' as *;
+
+@keyframes tvBeamOn {
+    0% {
+        transform: translate3d(-50%, -50%, 0) scaleX(0) scaleY(0.008);
+        opacity: 1;
+    }
+
+    36% {
+        transform: translate3d(-50%, -50%, 0) scaleX(1) scaleY(0.012);
+        opacity: 1;
+    }
+
+    72% {
+        transform: translate3d(-50%, -50%, 0) scaleX(1.06) scaleY(1);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translate3d(-50%, -50%, 0) scaleX(1.1) scaleY(1.08);
+        opacity: 0;
+    }
+}
+
+@keyframes tvBrandIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.93);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes tvBarFill {
+    0% {
+        transform: scaleX(0);
+    }
+
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes tvLedSwitch {
+
+    0%,
+    22% {
+        background: #ef4444;
+        box-shadow: 0 0 12px #ef4444;
+    }
+
+    40%,
+    100% {
+        background: #00e5ff;
+        box-shadow: 0 0 16px #00e5ff, 0 0 28px rgba(0, 229, 255, 0.7);
+    }
+}
+
+.tv-boot {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #030712;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 1;
+    transform: scale(1);
+    transition:
+        opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &.is-revealing {
+        opacity: 0;
+        transform: scale(1.04);
+        pointer-events: none;
+    }
+
+    &__beam {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(ellipse at center,
+                #ffffff 0%,
+                #7dd3fc 32%,
+                #0066ff 68%,
+                transparent 100%);
+        will-change: transform, opacity;
+        animation: tvBeamOn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    &__glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 48%,
+                rgba(0, 102, 255, 0.24) 0%,
+                rgba(0, 212, 255, 0.08) 38%,
+                transparent 68%);
+        pointer-events: none;
+    }
+
+    &__brand {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 0 20px;
+        opacity: 0;
+        will-change: transform, opacity;
+        animation: tvBrandIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
+    }
+
+    &__logo {
+        width: clamp(54px, 14vw, 72px);
+        height: clamp(54px, 14vw, 72px);
+        object-fit: contain;
+        border-radius: 16px;
+        background: #ffffff;
+        padding: 6px;
+        margin: 0 auto 14px;
+        display: block;
+        box-shadow: 0 0 28px rgba(0, 212, 255, 0.38);
+    }
+
+    &__title {
+        font-family: $font-heading;
+        font-size: clamp(1.65rem, 6vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        line-height: 1.1;
+        margin-bottom: 8px;
+
+        span {
+            background: linear-gradient(120deg, #38bdf8 0%, #00e5ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    }
+
+    &__sub {
+        font-family: $font-mono;
+        font-size: clamp(0.64rem, 2.2vw, 0.8rem);
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        color: #93c5fd;
+        margin-bottom: 18px;
+    }
+
+    &__bar {
+        width: clamp(120px, 36vw, 180px);
+        height: 3px;
+        margin: 0 auto;
+        border-radius: 99px;
+        background: rgba(148, 163, 184, 0.22);
+        overflow: hidden;
+
+        span {
+            display: block;
+            width: 100%;
+            height: 100%;
+            transform-origin: left center;
+            background: linear-gradient(90deg, #0066ff 0%, #00e5ff 100%);
+            animation: tvBarFill 1.18s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+        }
+    }
+
+    &__led {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: tvLedSwitch 1.5s ease forwards;
+    }
+}
+
+/* ------------------------------------------------------------------ *
+ *  SYNCED REVEAL: Navbar Glide Down + Owner Card Pop-Up Together
+ * ------------------------------------------------------------------ */
+body.tv-boot-active {
+    overflow: hidden;
+
+    .navbar {
+        transform: translate3d(0, -100%, 0);
+        opacity: 0;
+    }
+
+    .home-page .hero__content {
+        transform: translate3d(0, 24px, 0);
+        opacity: 0;
+    }
+
+    .home-page .hero__visual {
+        transform: translate3d(0, 34px, 0) scale(0.82);
+        opacity: 0;
+    }
+}
+
+body.tv-boot-reveal {
+    .navbar {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        transition:
+            transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.12s,
+            opacity 0.85s ease 0.12s;
+        will-change: transform, opacity;
+    }
+
+    .home-page .hero__content {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        transition:
+            transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
+            opacity 0.8s ease 0.2s;
+        will-change: transform, opacity;
+    }
+
+    // Owner Card pops up right alongside the Navbar slide with a crisp spring bounce!
+    .home-page .hero__visual {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 1;
+        transition:
+            transform 1.02s cubic-bezier(0.24, 1.32, 0.36, 1) 0.16s,
+            opacity 0.78s ease 0.16s;
+        will-change: transform, opacity;
+    }
+}

@@ -1,0 +1,551 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+@keyframes tvxRing {
+    0% {
+        transform: translate3d(-50%, -50%, 0) scale(0.35);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translate3d(-50%, -50%, 0) scale(3.2);
+        opacity: 0;
+    }
+}
+
+@keyframes tvxScan {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(0, 146px, 0);
+    }
+}
+
+@keyframes tvxChipPulse {
+
+    0%,
+    100% {
+        opacity: 0.18;
+    }
+
+    50% {
+        opacity: 0.65;
+    }
+}
+
+@keyframes tvxCardIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.tvx {
+    position: relative;
+    height: 310vh;
+    background: #050b1a;
+    color: #e6f0ff;
+
+    @include respond-md {
+        height: 250vh;
+    }
+
+    &.is-static {
+        height: auto;
+
+        .tvx__sticky {
+            position: relative;
+            height: auto;
+            min-height: 100svh;
+        }
+
+        .tvx__skip,
+        .tvx__rail {
+            display: none;
+        }
+    }
+
+    &__sticky {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+        contain: layout style paint;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 78px 20px 20px;
+        background:
+            radial-gradient(ellipse at 50% 42%, rgba(0, 102, 255, 0.28), transparent 60%),
+            #050b1a;
+
+        // Compact vertically-centered stack on mobile -> ZERO giant empty black gaps!
+        @include respond-md {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+            padding: 66px 12px 16px;
+        }
+    }
+
+    &__floor {
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 36%;
+        background:
+            linear-gradient(to top, rgba(0, 184, 217, 0.14), transparent 85%),
+            repeating-linear-gradient(90deg, rgba(56, 189, 248, 0.08) 0 1px, transparent 1px 64px);
+        pointer-events: none;
+    }
+
+    &__progress {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        transform-origin: left center;
+        will-change: transform;
+        background: linear-gradient(90deg, #0066ff, #00e5ff);
+        z-index: 6;
+
+        @include respond-sm {
+            top: 56px;
+        }
+    }
+
+    &__head {
+        position: relative;
+        z-index: 4;
+        max-width: $container-max;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-shrink: 0;
+
+        h2 {
+            color: #ffffff;
+            font-size: clamp(1.02rem, 2.8vw, 1.65rem);
+            line-height: 1.18;
+            min-width: 0;
+        }
+    }
+
+    &__skip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 12px;
+        border-radius: $radius-pill;
+        border: 1px solid rgba(125, 211, 252, 0.4);
+        background: rgba(8, 20, 46, 0.88);
+        color: #cfe4ff;
+        font-weight: 800;
+        font-size: 0.72rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+
+        &:hover {
+            background: rgba(0, 102, 255, 0.4);
+        }
+    }
+
+    &__view {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 0;
+        width: 100%;
+
+        // Tight fixed-band height on mobile so TV sits snugly between Header and Card
+        @include respond-md {
+            flex: 0 0 auto;
+            height: clamp(220px, 42svh, 310px);
+        }
+    }
+
+    &__scale {
+        width: 0;
+        height: 0;
+        perspective: 1400px;
+        transform-origin: center;
+    }
+
+    &__scene {
+        position: relative;
+        width: 0;
+        height: 0;
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
+
+    &__flash {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.65), transparent 55%);
+        pointer-events: none;
+        will-change: opacity;
+    }
+
+    &__restored {
+        position: absolute;
+        left: -420px;
+        top: -260px;
+        width: 840px;
+        height: 520px;
+        background: radial-gradient(ellipse at center, rgba(0, 184, 217, 0.4) 0%, rgba(0, 102, 255, 0.16) 45%, transparent 72%);
+        transform: translateZ(-20px);
+        pointer-events: none;
+        will-change: opacity;
+    }
+
+    &__card-wrap {
+        position: relative;
+        z-index: 4;
+        max-width: $container-max;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: flex-start;
+        flex-shrink: 0;
+
+        @include respond-md {
+            justify-content: center;
+        }
+    }
+
+    &__card {
+        width: min(440px, 100%);
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: rgba(8, 20, 46, 0.94);
+        border: 1px solid rgba(125, 211, 252, 0.32);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+        animation: tvxCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+        h3 {
+            color: #ffffff;
+            font-size: clamp(0.95rem, 2.4vw, 1.16rem);
+            margin-bottom: 4px;
+        }
+
+        p {
+            color: #b6c9ea;
+            font-size: clamp(0.76rem, 1.7vw, 0.86rem);
+            font-weight: 600;
+            line-height: 1.44;
+        }
+    }
+
+    &__dots {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+
+        @include respond-md {
+            display: flex;
+        }
+
+        button {
+            width: 7px;
+            height: 7px;
+            padding: 0;
+            border-radius: 99px;
+            border: none;
+            background: rgba(125, 211, 252, 0.3);
+            transition: width 0.2s ease, background-color 0.2s ease;
+
+            &.is-on {
+                width: 22px;
+                background: #38bdf8;
+            }
+        }
+    }
+
+    &__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        list-style: none;
+        margin-top: 8px;
+
+        li {
+            padding: 3px 9px;
+            border-radius: $radius-pill;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #7dd3fc;
+            border: 1px solid rgba(125, 211, 252, 0.36);
+            background: rgba(0, 102, 255, 0.16);
+        }
+    }
+
+    &__cta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+
+        .btn-cta {
+            height: 36px;
+            padding: 0 18px;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+    }
+
+    &__rail {
+        position: absolute;
+        right: 22px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        @include respond-md {
+            display: none;
+        }
+
+        button {
+            width: 11px;
+            height: 11px;
+            padding: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(125, 211, 252, 0.6);
+            background: transparent;
+            transition: background-color 0.2s ease, height 0.2s ease;
+
+            &.is-on {
+                height: 28px;
+                border-radius: 8px;
+                background: #38bdf8;
+                border-color: #38bdf8;
+            }
+        }
+    }
+}
+
+.tvx-part {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform;
+
+    svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+    &.is-active {
+        border-radius: 10px;
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.85), 0 0 22px rgba(56, 189, 248, 0.4);
+    }
+
+    &__tag {
+        position: absolute;
+        left: 50%;
+        bottom: -30px;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        padding: 4px 12px;
+        border-radius: $radius-pill;
+        font-size: 13px;
+        font-weight: 800;
+        color: #e6f0ff;
+        background: rgba(5, 11, 26, 0.92);
+        border: 1px solid rgba(125, 211, 252, 0.55);
+        pointer-events: none;
+
+        @include respond-sm {
+            font-size: 11px;
+            padding: 3px 9px;
+        }
+    }
+}
+
+.tvx-part--led .tvx-part__tag,
+.tvx-part--guide .tvx-part__tag,
+.tvx-part--back .tvx-part__tag,
+.tvx-part--panel .tvx-part__tag,
+.tvx-part--bezel .tvx-part__tag {
+    bottom: auto;
+    top: 8px;
+    left: 12px;
+    transform: none;
+}
+
+.tvx-part--guide .tvx-part__tag {
+    top: 36px;
+}
+
+.tvx-part--led .tvx-part__tag {
+    top: 64px;
+}
+
+.tvx-part--panel .tvx-part__tag {
+    top: 92px;
+}
+
+.tvx-part--bezel .tvx-part__tag {
+    top: 120px;
+}
+
+.tvx-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    border-radius: 8px;
+
+    &--back {
+        transform: scale(1.16);
+    }
+
+    &--led,
+    &--cover {
+        clip-path: inset(12% 13% round 10px);
+        transform: scale(1.32);
+    }
+}
+
+.tvx-guide {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    border: 2px solid rgba(186, 230, 253, 0.72);
+    background: linear-gradient(125deg,
+            rgba(255, 255, 255, 0.24) 0%,
+            rgba(186, 230, 253, 0.08) 45%,
+            rgba(56, 189, 248, 0.16) 100%);
+    pointer-events: none;
+}
+
+.tvx-panel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: #03060d;
+    overflow: hidden;
+    border: 2px solid #263554;
+
+    &__media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        will-change: opacity;
+    }
+
+    &__shine {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(120deg, rgba(255, 255, 255, 0.18), transparent 36%);
+    }
+}
+
+.tvx-main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    &__glow,
+    &__ring,
+    &__scan,
+    &__beam {
+        position: absolute;
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    &__glow {
+        left: 42%;
+        top: 49%;
+        width: 58px;
+        height: 58px;
+        margin: -29px 0 0 -29px;
+        border-radius: 8px;
+        background: radial-gradient(circle, rgba(251, 191, 36, 0.85) 0%, rgba(245, 158, 11, 0) 72%);
+    }
+
+    &__ring {
+        left: 42%;
+        top: 49%;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        border: 3px solid #fbbf24;
+        will-change: transform, opacity;
+    }
+
+    &__scan {
+        top: 6px;
+        left: 3%;
+        width: 94%;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+        will-change: transform;
+    }
+
+    &__beam {
+        left: calc(42% - 4px);
+        bottom: 51%;
+        width: 8px;
+        height: 240px;
+        background: linear-gradient(to top, #fde68a, rgba(251, 191, 36, 0));
+    }
+
+    &.is-beam {
+        .tvx-main__glow {
+            animation: tvxChipPulse 0.9s ease-in-out infinite;
+        }
+
+        .tvx-main__ring {
+            animation: tvxRing 1.6s ease-out infinite;
+        }
+
+        .tvx-main__ring--b {
+            animation-delay: 0.8s;
+        }
+
+        .tvx-main__scan {
+            opacity: 1;
+            animation: tvxScan 1.8s ease-in-out infinite alternate;
+        }
+
+        .tvx-main__beam {
+            opacity: 0.95;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tvx-main.is-beam * {
+        animation: none !important;
+    }
+
+    .tvx__card {
+        animation: none;
+    }
+}

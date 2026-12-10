@@ -1,0 +1,316 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+@keyframes repairFlicker {
+
+    0%,
+    92%,
+    100% {
+        opacity: 0.22;
+        transform: translate3d(0, 0, 0);
+    }
+
+    93% {
+        opacity: 0.82;
+        transform: translate3d(0, 5px, 0);
+    }
+
+    95% {
+        opacity: 0.3;
+        transform: translate3d(0, -3px, 0);
+    }
+
+    97% {
+        opacity: 0.88;
+        transform: translate3d(0, 2px, 0);
+    }
+}
+
+.repair {
+    padding: 46px 0 42px;
+    background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%);
+    text-align: center;
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 650px;
+
+    @include respond-sm {
+        padding: 30px 0 28px;
+    }
+
+    &__title {
+        font-size: clamp(1.32rem, 3.6vw, 2.2rem);
+        max-width: 680px;
+        margin: 0 auto 8px;
+    }
+
+    &__lead {
+        max-width: 560px;
+        margin: 0 auto 24px;
+        color: $text-secondary;
+        font-size: clamp(0.82rem, 1.8vw, 0.96rem);
+    }
+
+    &__tv {
+        --pos: 50%;
+        position: relative;
+        max-width: 880px;
+        margin: 0 auto;
+    }
+
+    // Outer anodized brushed titanium rim
+    &__chassis {
+        position: relative;
+        z-index: 2;
+        padding: 2.5px;
+        border-radius: clamp(10px, 1.4vw, 16px);
+        background: linear-gradient(135deg,
+                #94a3b8 0%,
+                #334155 24%,
+                #0f172a 55%,
+                #475569 82%,
+                #94a3b8 100%);
+        box-shadow:
+            0 20px 42px rgba(7, 19, 38, 0.25),
+            0 6px 14px rgba(7, 19, 38, 0.14);
+    }
+
+    &__bezel {
+        padding: clamp(5px, 0.85vw, 9px) clamp(5px, 0.85vw, 9px) 0;
+        border-radius: clamp(8px, 1.2vw, 14px);
+        background: linear-gradient(180deg, #161d2b 0%, #090d16 100%);
+    }
+
+    &__screen {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: 3px;
+        background: #000000;
+        cursor: ew-resize;
+        touch-action: pan-y;
+        user-select: none;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    &__video-base {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+    }
+
+    // Transparent LCD fault overlay clipped ONLY to the right side (--pos to 100%)
+    &__fault-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        clip-path: inset(0 0 0 var(--pos));
+        will-change: clip-path;
+        pointer-events: none;
+        backdrop-filter: saturate(0.58) contrast(1.2) hue-rotate(-10deg);
+        -webkit-backdrop-filter: saturate(0.58) contrast(1.2) hue-rotate(-10deg);
+    }
+
+    &__fault-svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        z-index: 2;
+    }
+
+    &__scanlines {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: repeating-linear-gradient(180deg,
+                rgba(255, 255, 255, 0.07) 0px,
+                rgba(255, 255, 255, 0.07) 1px,
+                rgba(0, 0, 0, 0.16) 1px,
+                rgba(0, 0, 0, 0.16) 3px);
+    }
+
+    &__flicker-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 38%;
+        height: 14px;
+        z-index: 3;
+        background: linear-gradient(90deg,
+                rgba(255, 255, 255, 0.16),
+                rgba(0, 229, 255, 0.32),
+                rgba(255, 47, 213, 0.25),
+                rgba(255, 255, 255, 0.42));
+        animation: repairFlicker 3.2s steps(2, end) infinite;
+    }
+
+    &:not(.is-visible) &__flicker-bar {
+        animation-play-state: paused;
+    }
+
+    &__chin {
+        position: relative;
+        height: clamp(14px, 2vw, 20px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #1b2436 0%, #0d1320 55%, #243047 100%);
+        border-radius: 0 0 clamp(6px, 1vw, 11px) clamp(6px, 1vw, 11px);
+    }
+
+    &__brand-mark {
+        font-family: $font-mono;
+        font-size: clamp(0.42rem, 0.9vw, 0.56rem);
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        color: rgba(203, 213, 225, 0.72);
+    }
+
+    &__power-led {
+        position: absolute;
+        right: clamp(10px, 2vw, 18px);
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #22d3ee;
+        box-shadow: 0 0 8px #22d3ee;
+    }
+
+    // Stand neck mathematically tucked flush behind bottom TV bezel across all screen widths
+    &__stand-wrap {
+        position: relative;
+        z-index: 1;
+        width: clamp(160px, 40%, 330px);
+        margin: 0 auto;
+        pointer-events: none;
+    }
+
+    &__stand-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        position: relative;
+        z-index: 2;
+        margin-top: -17.5%;
+        margin-bottom: -8.5%;
+    }
+
+    &__stand-shadow {
+        position: relative;
+        z-index: 1;
+        width: 88%;
+        height: 11px;
+        margin: 0 auto;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(7, 19, 38, 0.34) 0%, transparent 72%);
+    }
+
+    &__chip {
+        position: absolute;
+        top: 12px;
+        z-index: 4;
+        padding: 5px 11px;
+        border-radius: $radius-pill;
+        font-size: 0.72rem;
+        font-weight: 800;
+        white-space: nowrap;
+        pointer-events: none;
+
+        .is-short {
+            display: none;
+        }
+
+        &--after {
+            left: 12px;
+            color: #ffffff;
+            background: rgba(0, 102, 255, 0.92);
+        }
+
+        &--before {
+            right: 12px;
+            color: #fecaca;
+            background: rgba(20, 8, 12, 0.86);
+            border: 1px solid rgba(248, 113, 113, 0.52);
+        }
+
+        @include respond-sm {
+            top: 7px;
+            padding: 3px 8px;
+            font-size: 0.6rem;
+
+            .is-full {
+                display: none;
+            }
+
+            .is-short {
+                display: inline;
+            }
+
+            &--after {
+                left: 7px;
+            }
+
+            &--before {
+                right: 7px;
+            }
+        }
+    }
+
+    &__laser {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--pos);
+        z-index: 5;
+        width: 3px;
+        margin-left: -1.5px;
+        background: linear-gradient(180deg, #67e8f9, #38bdf8 50%, #67e8f9);
+        box-shadow: 0 0 12px 1px rgba(56, 189, 248, 0.85);
+        outline: none;
+    }
+
+    &__handle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        margin: -22px 0 0 -22px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #0066ff;
+        background: #ffffff;
+        border: 2.5px solid #38bdf8;
+        box-shadow: 0 4px 14px rgba(0, 102, 255, 0.4);
+
+        @include respond-sm {
+            width: 34px;
+            height: 34px;
+            margin: -17px 0 0 -17px;
+
+            svg {
+                width: 15px;
+                height: 15px;
+            }
+        }
+    }
+
+    &__glass {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        pointer-events: none;
+        background: linear-gradient(118deg,
+                rgba(255, 255, 255, 0.14) 0%,
+                rgba(255, 255, 255, 0.02) 26%,
+                transparent 38%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .repair__flicker-bar {
+        animation: none;
+    }
+}

@@ -1,0 +1,256 @@
+@use '../styles/tokens' as *;
+@use '../styles/animations';
+@use '../styles/mixins' as *;
+
+@keyframes brandMarqueeLoop {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.home-page {
+    .hero {
+        position: relative;
+        padding: 26px 0 30px;
+        background:
+            radial-gradient(circle at 82% 30%, rgba(0, 184, 217, 0.1), transparent 44%),
+            radial-gradient(circle at 14% 16%, rgba(0, 102, 255, 0.06), transparent 42%),
+            #ffffff;
+        overflow: hidden;
+
+        @include respond-sm {
+            padding: 12px 0 18px;
+        }
+
+        &__grid {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            align-items: center;
+            gap: 26px;
+
+            @include respond-md {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+        }
+
+        h1 {
+            font-size: clamp(1.42rem, 3.8vw, 2.7rem);
+            font-weight: 800;
+            line-height: 1.12;
+            margin-bottom: 8px;
+        }
+
+        &__lead {
+            font-size: clamp(0.78rem, 1.5vw, 0.96rem);
+            font-weight: 600;
+            line-height: 1.45;
+            color: $text-secondary;
+            margin-bottom: 12px;
+            max-width: 500px;
+        }
+
+        // Crisp slim 2-column CTA row
+        &__ctas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            max-width: 420px;
+            margin-bottom: 8px;
+
+            @include respond-sm {
+                max-width: 100%;
+                gap: 6px;
+            }
+
+            .btn-cta,
+            .btn-outline {
+                height: 36px;
+                padding: 0 10px;
+                font-size: 0.76rem;
+                white-space: nowrap;
+            }
+        }
+
+        // Full-width long Red YouTube Family button aligned cleanly with CTA row above
+        &__yt-long {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 420px;
+            height: 38px;
+            padding: 0 16px;
+            border-radius: $radius-pill;
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: #ffffff;
+            font-family: $font-heading;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            box-shadow: 0 6px 16px rgba(255, 0, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+            @include respond-sm {
+                max-width: 100%;
+                height: 36px;
+                font-size: 0.76rem;
+            }
+
+            &:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 10px 22px rgba(255, 0, 0, 0.38);
+
+                .hero__yt-arrow {
+                    transform: translateX(3px);
+                }
+            }
+        }
+
+        &__yt-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        &__studio-card {
+            background: #ffffff;
+            border: 1.5px solid $border-cool;
+            border-radius: 15px;
+            padding: 9px;
+            box-shadow: $shadow-md;
+        }
+
+        &__owner-frame {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: 10px;
+            overflow: hidden;
+            background: $bg-surface-alt;
+            border: 1px solid rgba(0, 102, 255, 0.16);
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center top;
+                display: block;
+            }
+        }
+
+        &__owner-fallback {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+            gap: 5px;
+            color: $color-primary;
+
+            strong {
+                font-size: 0.88rem;
+                color: $text-ink;
+            }
+
+            span {
+                font-family: $font-mono;
+                font-size: 0.68rem;
+                color: $text-muted;
+            }
+        }
+
+        &__studio-footer {
+            margin-top: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+
+            h3 {
+                font-size: clamp(0.8rem, 2.2vw, 0.96rem);
+                font-weight: 800;
+                margin-bottom: 1px;
+            }
+
+            p {
+                font-size: 0.7rem;
+                font-weight: 700;
+                color: $color-primary;
+            }
+        }
+    }
+
+    .govt-verified-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px 3px 5px;
+        border-radius: $radius-pill;
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1.5px solid rgba(16, 185, 129, 0.36);
+        font-family: $font-mono;
+        font-size: 0.64rem;
+        font-weight: 800;
+
+        &__img {
+            width: 17px;
+            height: 17px;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
+    }
+
+    // 100% SEAMLESS INFINITE BRAND MARQUEE (ZERO EMPTY GAP / ZERO CUT)
+    .brand-marquee {
+        background: linear-gradient(90deg, #0047cc 0%, #0066ff 50%, #0099cc 100%);
+        color: #ffffff;
+        padding: 7px 0;
+        overflow: hidden;
+        white-space: nowrap;
+
+        &__track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: brandMarqueeLoop 28s linear infinite;
+        }
+
+        &__group {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 24px;
+            padding-right: 24px;
+        }
+
+        &__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: $font-heading;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+            flex-shrink: 0;
+
+            svg {
+                color: #a5f3fc;
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .brand-marquee__track {
+        animation: none;
+    }
+}

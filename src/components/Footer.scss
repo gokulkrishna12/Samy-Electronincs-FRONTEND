@@ -1,0 +1,217 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.footer {
+    margin-top: 0;
+    background: linear-gradient(180deg, #f0f7ff 0%, #e6f2ff 100%);
+    border-top: 1.5px solid $border-cool;
+    padding: 30px 0 22px;
+    color: $text-secondary;
+
+    @include respond-sm {
+        padding: 18px 0 68px; // Extra bottom space so circular AI button never overlaps Udyam text
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr 1.1fr;
+        gap: 24px;
+
+        @include respond-md {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 8px;
+
+        @include respond-sm {
+            margin-bottom: 0;
+        }
+
+        h3 {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: $text-ink;
+        }
+
+        span {
+            font-family: $font-mono;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: $color-primary;
+        }
+    }
+
+    &__logo-img {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        object-fit: contain;
+        background: #ffffff;
+        border: 1.5px solid $border-cool;
+    }
+
+    &__desc,
+    &__badges {
+        @include respond-sm {
+            display: none; // Keeps mobile footer super short & punchy
+        }
+    }
+
+    &__desc {
+        color: $text-secondary;
+        font-size: 0.84rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        max-width: 360px;
+    }
+
+    &__badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    &__chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: $radius-pill;
+        background: #ffffff;
+        border: 1px solid $border-cool;
+        font-size: 0.7rem;
+        font-weight: 800;
+        color: $color-primary-dark;
+    }
+
+    &__col h4 {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+        color: $color-primary-dark;
+
+        @include respond-sm {
+            margin-bottom: 5px;
+        }
+    }
+
+    &__list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+
+        @include respond-sm {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+        }
+
+        a {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: $text-secondary;
+            transition: color 0.2s ease;
+
+            @include respond-sm {
+                font-size: 0.76rem;
+            }
+
+            &:hover {
+                color: $color-primary;
+            }
+        }
+    }
+
+    &__yt-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: #ff0000 !important;
+        font-weight: 800 !important;
+    }
+
+    &__contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        margin-bottom: 7px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: $text-secondary;
+
+        @include respond-sm {
+            font-size: 0.74rem;
+            margin-bottom: 5px;
+        }
+
+        svg {
+            color: $color-primary;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        a {
+            color: $text-ink;
+            font-weight: 800;
+
+            &:hover {
+                color: $color-primary;
+            }
+        }
+    }
+
+    &__bottom {
+        margin-top: 16px;
+        padding-top: 12px;
+        border-top: 1px solid $border-light;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: $text-muted;
+
+        @include respond-sm {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            font-size: 0.7rem;
+        }
+    }
+
+    &__credit {
+        color: $text-secondary;
+
+        strong {
+            color: $color-primary-dark;
+            font-weight: 800;
+        }
+    }
+
+    &__govt {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: $text-ink;
+        font-weight: 800;
+    }
+
+    &__govt-img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        display: block;
+        flex-shrink: 0;
+    }
+}
