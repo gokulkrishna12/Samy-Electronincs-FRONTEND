@@ -76,13 +76,13 @@ const HomePage = () => {
                                 {!ownerImgError ? (
                                     <img
                                         src="/owner.png"
-                                        alt="Samy — Founder & Master TV Technician at Samy Electronics"
+                                        alt="Samy — Samy Electronics Founder & Master TV Technician"
                                         onError={() => setOwnerImgError(true)}
                                     />
                                 ) : (
                                     <div className="hero__owner-fallback">
                                         <UserCheck size={32} />
-                                        <strong>Samy • Founder &amp; Master TV Technician</strong>
+                                        <strong>Samy Electronics</strong>
                                         <span>Save photo at FRONTEND/public/owner.png</span>
                                     </div>
                                 )}
@@ -90,8 +90,8 @@ const HomePage = () => {
 
                             <div className="hero__studio-footer">
                                 <div>
-                                    <h3>Samy • Founder &amp; Master TV Technician</h3>
-                                    <p>Sugar Mill Main Road, Chinnaru • Perambalur (Dt)</p>
+                                    <h3>Samy Electronics</h3>
+                                    <p>Founder &amp; Master TV Technician • Chinnaru, Perambalur</p>
                                 </div>
                                 <span className="govt-verified-badge">
                                     <img

@@ -117,12 +117,13 @@
 }
 
 .product-card {
-    background: #ffffff;
+    background: var(--color-surface);
     border: 1px solid $border-light;
     border-radius: $radius-lg;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    box-shadow: $shadow-sm;
     transition:
         transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.28s ease,
@@ -130,10 +131,8 @@
 
     &:hover {
         transform: translateY(-5px);
-        border-color: rgba(0, 168, 150, 0.4);
-        box-shadow:
-            $shadow-lg,
-            0 0 24px rgba(0, 168, 150, 0.12);
+        border-color: rgba(0, 123, 255, 0.38);
+        box-shadow: $shadow-lg;
 
         .product-card__halo {
             opacity: 1;
@@ -163,7 +162,7 @@
         width: 180px;
         height: 180px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(0, 199, 190, 0.24) 0%, transparent 70%);
+        background: radial-gradient(circle, rgba(0, 123, 255, 0.16) 0%, transparent 70%);
         opacity: 0.45;
         transition: all 0.35s ease;
         pointer-events: none;
@@ -207,8 +206,8 @@
         font-weight: 700;
 
         &.in {
-            background: $color-success-soft;
-            color: #15803d;
+            background: var(--color-motherboard-green-soft);
+            color: var(--color-motherboard-green-dark);
         }
 
         &.out {
@@ -280,8 +279,7 @@
     position: fixed;
     inset: 0;
     z-index: 112;
-    background: rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(8px);
+    background: rgba(16, 36, 58, 0.45);
     display: grid;
     place-items: center;
     padding: 16px;
@@ -291,7 +289,7 @@
     position: relative;
     width: 100%;
     max-width: 720px;
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: $radius-lg;
     border: 1px solid $border-light;
     padding: 28px;

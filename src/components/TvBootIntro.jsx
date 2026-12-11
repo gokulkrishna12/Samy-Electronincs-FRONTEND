@@ -10,7 +10,8 @@ const TvBootIntro = () => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done';
         return 'booting';
     });
-    const [logoError, setLogoError] = useState(false);
+    const [bgError, setBgError] = useState(false);
+    const [standError, setStandError] = useState(false);
     const timersRef = useRef([]);
 
     const clearAllTimers = () => {
@@ -28,18 +29,18 @@ const TvBootIntro = () => {
         body.classList.add('tv-boot-active');
         body.classList.remove('tv-boot-reveal');
 
-        // 1.85s -> Smoothly fade TV splash & start slow Navbar slide + Owner pop-up
+        // 2.25s -> TV zooms forward into screen & triggers synced Navbar slide + Owner pop-up
         const revealTimer = window.setTimeout(() => {
             setPhase('revealing');
             body.classList.remove('tv-boot-active');
             body.classList.add('tv-boot-reveal');
-        }, 1850);
+        }, 2250);
 
-        // 3.65s -> Unmount overlay ONLY after Navbar + Owner pop-up fully finish
+        // 4.05s -> Unmount boot overlay cleanly after Navbar + Owner card finish settling
         const doneTimer = window.setTimeout(() => {
             setPhase('done');
             body.classList.remove('tv-boot-reveal');
-        }, 3650);
+        }, 4050);
 
         timersRef.current = [revealTimer, doneTimer];
 
@@ -49,7 +50,7 @@ const TvBootIntro = () => {
         };
     }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-    // Tap anywhere to skip splash smoothly
+    // Tap/click anywhere to skip into the site immediately
     const skipNow = () => {
         if (phase !== 'booting') return;
         clearAllTimers();
@@ -72,28 +73,73 @@ const TvBootIntro = () => {
             onClick={skipNow}
             role="presentation"
         >
-            <div className="tv-boot__beam" aria-hidden="true" />
-            <div className="tv-boot__glow" aria-hidden="true" />
+            {/* Ambient White + Blue + Green Wall Backlight Behind the TV */}
+            <div className="tv-boot__ambient" aria-hidden="true" />
 
-            <div className="tv-boot__brand">
-                {!logoError && (
-                    <img
-                        src="/logo.png"
-                        alt="Samy Electronics"
-                        className="tv-boot__logo"
-                        onError={() => setLogoError(true)}
-                    />
-                )}
-                <h1 className="tv-boot__title">
-                    Samy <span>Electronics</span>
-                </h1>
-                <p className="tv-boot__sub">CHINNARU • 4K SMART TV &amp; SERVICE</p>
-                <div className="tv-boot__bar" aria-hidden="true">
-                    <span />
+            {/* FULL REALISTIC 4K SMART LED TV HARDWARE UNIT */}
+            <div className="tv-boot__unit">
+                <div className="tv-boot__chassis">
+                    <div className="tv-boot__bezel">
+                        <div className="tv-boot__screen">
+                            {/* 1. Colorful White + Blue + Green 4K Display Panel Power-On */}
+                            <div className="tv-boot__wallpaper" aria-hidden="true">
+                                {!bgError && (
+                                    <img
+                                        src="/images/tv-boot-bg.png"
+                                        alt=""
+                                        className="tv-boot__wallpaper-img"
+                                        draggable={false}
+                                        onError={() => setBgError(true)}
+                                    />
+                                )}
+                                <div className="tv-boot__color-wash" />
+                            </div>
+
+                            {/* 2. TV Power-On Center Horizontal Light Beam */}
+                            <div className="tv-boot__beam" aria-hidden="true" />
+
+                            {/* 3. Authentic Smart TV Brand Name with Left-to-Right Light Chase */}
+                            <div className="tv-boot__brand-stage">
+                                <div className="tv-boot__title-wrap">
+                                    <h1 className="tv-boot__title">
+                                        Samy <span>Electronics</span>
+                                    </h1>
+                                    <span className="tv-boot__chase-flare" aria-hidden="true" />
+                                </div>
+
+                                <p className="tv-boot__sub">CHINNARU • 4K SMART TV &amp; SERVICE</p>
+
+                                <div className="tv-boot__bar" aria-hidden="true">
+                                    <span />
+                                </div>
+                            </div>
+
+                            {/* Subtle Glossy Glass Reflection Across the TV Screen */}
+                            <div className="tv-boot__glass" aria-hidden="true" />
+                        </div>
+
+                        {/* Bottom Metallic TV Chin + Standby Red -> Active Emerald Green LED */}
+                        <div className="tv-boot__chin" aria-hidden="true">
+                            <span className="tv-boot__chin-mark">4K UHD • LED</span>
+                            <span className="tv-boot__led" />
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <span className="tv-boot__led" aria-hidden="true" />
+                {/* Flush-Mounted Realistic Metallic TV Pedestal Stand */}
+                {!standError && (
+                    <div className="tv-boot__stand-wrap" aria-hidden="true">
+                        <img
+                            src="/images/tv-stand.png"
+                            alt=""
+                            className="tv-boot__stand-img"
+                            draggable={false}
+                            onError={() => setStandError(true)}
+                        />
+                        <div className="tv-boot__stand-shadow" />
+                    </div>
+                )}
+            </div>
         </div>
     );
 };

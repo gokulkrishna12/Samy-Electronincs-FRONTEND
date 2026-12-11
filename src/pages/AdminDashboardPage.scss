@@ -28,9 +28,9 @@
         margin-bottom: 18px;
 
         &.is-success {
-            background: $color-success-soft;
-            color: #065f46;
-            border: 1.5px solid #34d399;
+            background: var(--color-motherboard-green-soft);
+            color: var(--color-motherboard-green-dark);
+            border: 1.5px solid rgba(34, 197, 94, 0.42);
         }
 
         &.is-error {
@@ -52,7 +52,7 @@
             gap: 8px;
             padding: 11px 18px;
             border-radius: $radius-pill;
-            border: 1.5px solid $border-cool;
+            border: 1px solid $border-light;
             background: $bg-surface;
             font-family: $font-heading;
             font-size: 0.9rem;
@@ -60,7 +60,7 @@
             color: $text-secondary;
 
             &.is-active {
-                background: linear-gradient(135deg, $color-primary, $color-aqua);
+                background: linear-gradient(135deg, var(--color-display-blue), var(--color-display-blue-dark));
                 color: #ffffff;
                 border-color: transparent;
                 box-shadow: $shadow-md;
@@ -217,8 +217,8 @@
         gap: 13px;
 
         .selected-user-pill {
-            background: $color-aqua-soft;
-            color: #0f766e;
+            background: var(--color-motherboard-green-soft);
+            color: var(--color-motherboard-green-dark);
             padding: 9px 12px;
             border-radius: $radius-sm;
             font-size: 0.9rem;
@@ -324,8 +324,8 @@
         font-size: 0.9rem;
 
         &.is-paid {
-            background: #ecfdf5;
-            border-color: #6ee7b7;
+            background: var(--color-motherboard-green-soft);
+            border-color: rgba(34, 197, 94, 0.42);
         }
 
         .utr-pill {
@@ -407,7 +407,7 @@
     }
 
     .uploaded-ok {
-        color: #047857;
+        color: var(--color-motherboard-green-dark);
         font-weight: 700;
         word-break: break-all;
     }

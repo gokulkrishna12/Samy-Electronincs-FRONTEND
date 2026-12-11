@@ -5,24 +5,26 @@
 
     0%,
     100% {
-        transform: translate(-50%, -50%) scale(0.95);
-        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55), 0 0 12px rgba(0, 229, 255, 0.9);
+        transform: translate(-50%, -50%) scale(0.92);
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.45), 0 0 14px rgba(34, 197, 94, 0.85);
     }
 
     50% {
-        transform: translate(-50%, -50%) scale(1.25);
-        box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.2), 0 0 18px rgba(0, 229, 255, 1);
+        transform: translate(-50%, -50%) scale(1.38);
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.22), 0 0 22px rgba(0, 123, 255, 0.95);
     }
 }
 
 .mb-stage {
     position: relative;
-    height: 245vh;
-    background: #050b1a;
-    color: #e6f0ff;
+    height: 330vh;
+    background: #e4f0ff;
+    border-top: 1px solid rgba(0, 123, 255, 0.14);
+    border-bottom: 1px solid rgba(0, 123, 255, 0.14);
+    color: var(--color-text-primary);
 
     @include respond-md {
-        height: 215vh;
+        height: 270vh;
     }
 
     &.is-static {
@@ -33,27 +35,31 @@
             height: auto;
             min-height: 100svh;
         }
+
+        .mb-stage__skip,
+        .mb-stage__rail,
+        .mb-stage__dots {
+            display: none;
+        }
     }
 
-    // Vertically centered flex stack -> Heading sits cleanly right above the 6 boxes (NO giant gap!)
     &__sticky {
         position: sticky;
         top: 0;
         height: 100svh;
         overflow: hidden;
         contain: layout style paint;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 18px;
-        padding: 74px 16px 18px;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 16px;
+        padding: 78px 24px 24px;
         background:
-            radial-gradient(ellipse at 50% 45%, rgba(0, 102, 255, 0.24), transparent 62%),
-            #050b1a;
+            radial-gradient(ellipse at 50% 48%, rgba(255, 255, 255, 0.74) 0%, rgba(34, 197, 94, 0.08) 38%, rgba(0, 123, 255, 0.095) 62%, transparent 84%),
+            linear-gradient(180deg, #e7f2ff 0%, #dcebff 52%, #e9f3ff 100%);
 
-        @include respond-sm {
-            gap: 12px;
-            padding: 64px 10px 18px;
+        @include respond-md {
+            gap: 10px;
+            padding: 64px 12px 58px;
         }
     }
 
@@ -65,88 +71,314 @@
         height: 3px;
         transform-origin: left center;
         will-change: transform;
-        background: linear-gradient(90deg, #0066ff, #00e5ff);
-        z-index: 6;
+        background: linear-gradient(90deg, var(--color-display-blue), var(--color-motherboard-green));
+        z-index: 7;
 
         @include respond-sm {
-            top: 56px;
+            top: 54px;
         }
     }
 
     &__head {
-        max-width: 920px;
+        max-width: min(1140px, calc(100% - 84px));
         width: 100%;
         margin: 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        z-index: 5;
-        flex-shrink: 0;
+        gap: 12px;
+        z-index: 6;
+
+        @include respond-md {
+            max-width: 100%;
+        }
 
         h2 {
-            color: #ffffff;
-            font-size: clamp(1rem, 2.8vw, 1.65rem);
+            color: var(--color-text-primary);
+            font-size: clamp(1.06rem, 2.8vw, 1.9rem);
             line-height: 1.15;
         }
     }
 
+    &__title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+
     &__accent {
-        background: linear-gradient(120deg, #38bdf8 0%, #00e5ff 100%);
+        background: linear-gradient(120deg, var(--color-display-blue) 0%, var(--color-motherboard-green-dark) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
+    }
+
+    &__dots {
+        display: none;
+        align-items: center;
+        gap: 6px;
+
+        @include respond-md {
+            display: flex;
+        }
+
+        button {
+            width: 7px;
+            height: 7px;
+            padding: 0;
+            border-radius: 99px;
+            border: none;
+            background: rgba(0, 123, 255, 0.28);
+            transition: width 0.2s ease, background-color 0.2s ease;
+
+            &.is-on {
+                width: 22px;
+                background: var(--color-display-blue);
+            }
+        }
     }
 
     &__skip {
         display: inline-flex;
         align-items: center;
         gap: 3px;
-        padding: 5px 10px;
+        padding: 6px 12px;
         border-radius: $radius-pill;
-        border: 1px solid rgba(125, 211, 252, 0.36);
-        background: rgba(8, 20, 46, 0.88);
-        color: #cfe4ff;
-        font-size: 0.68rem;
+        border: 1px solid rgba(0, 123, 255, 0.22);
+        background: var(--color-surface);
+        color: var(--color-text-primary);
+        box-shadow: $shadow-sm;
+        font-size: 0.72rem;
         font-weight: 800;
         white-space: nowrap;
         flex-shrink: 0;
+
+        &:hover {
+            background: var(--color-display-blue-soft);
+            color: var(--color-display-blue-dark);
+            border-color: rgba(0, 123, 255, 0.42);
+        }
     }
 
     &__arena {
         position: relative;
-        max-width: 920px;
+        max-width: min(1140px, calc(100% - 84px));
         width: 100%;
+        height: 100%;
+        min-height: 0;
         margin: 0 auto;
         display: grid;
         place-items: center;
-        flex-shrink: 0;
-        perspective: 1100px;
+        perspective: 1200px;
+
+        @include respond-md {
+            max-width: 100%;
+        }
     }
 
-    &__tv-front,
+    /* ---------- STAGE 1: REALISTIC 4K TV MOULD + STAND ---------- */
+    &__tv-unit {
+        position: absolute;
+        z-index: 5;
+        width: min(740px, 84vw);
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform-style: preserve-3d;
+
+        @include respond-md {
+            width: min(440px, 94vw);
+        }
+    }
+
+    &__tv-shell {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        transform-origin: center top;
+        will-change: transform, opacity;
+    }
+
+    &__tv-chassis {
+        padding: 2.5px;
+        border-radius: clamp(10px, 1.4vw, 16px);
+        background: linear-gradient(135deg,
+                #94a3b8 0%,
+                #334155 24%,
+                #0f172a 54%,
+                #475569 82%,
+                #cbd5e1 100%);
+        box-shadow:
+            0 24px 52px rgba(7, 19, 38, 0.28),
+            0 0 28px rgba(0, 123, 255, 0.18);
+    }
+
+    &__tv-bezel {
+        padding: clamp(5px, 0.8vw, 9px) clamp(5px, 0.8vw, 9px) 0;
+        border-radius: clamp(8px, 1.2vw, 14px);
+        background: linear-gradient(180deg, #161d2b 0%, #090d16 100%);
+    }
+
+    &__tv-screen {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        max-height: 54svh;
+        overflow: hidden;
+        border-radius: 3px;
+        background: #030b1c;
+    }
+
+    &__tv-display-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__tv-glass-sheen {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(118deg,
+                rgba(255, 255, 255, 0.2) 0%,
+                rgba(255, 255, 255, 0.03) 26%,
+                transparent 40%);
+    }
+
+    &__tv-chin {
+        position: relative;
+        height: clamp(14px, 2vw, 20px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #1b2436 0%, #0d1320 55%, #243047 100%);
+        border-radius: 0 0 clamp(6px, 1vw, 11px) clamp(6px, 1vw, 11px);
+    }
+
+    &__tv-brand {
+        font-family: $font-mono;
+        font-size: clamp(0.42rem, 0.85vw, 0.56rem);
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        color: rgba(226, 232, 240, 0.72);
+    }
+
+    &__tv-led {
+        position: absolute;
+        right: clamp(10px, 2vw, 18px);
+        width: 5.5px;
+        height: 5.5px;
+        border-radius: 50%;
+        background: var(--color-motherboard-green, #22c55e);
+        box-shadow: 0 0 10px var(--color-motherboard-green, #22c55e);
+    }
+
+    &__tv-stand {
+        position: relative;
+        z-index: 1;
+        width: clamp(145px, 40%, 300px);
+        will-change: transform, opacity;
+    }
+
+    &__tv-stand-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        position: relative;
+        z-index: 2;
+        margin-top: -17.5%;
+        margin-bottom: -8.5%;
+    }
+
+    &__tv-stand-shadow {
+        width: 88%;
+        height: 11px;
+        margin: 0 auto;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(7, 19, 38, 0.3) 0%, transparent 72%);
+    }
+
+    /* ---------- STAGE 2: REAL LED BACKLIGHT LIGHTS SPLITTING APART ---------- */
+    &__led-split {
+        position: absolute;
+        z-index: 4;
+        width: min(760px, 88vw);
+        aspect-ratio: 16 / 9;
+        max-height: 60svh;
+        pointer-events: none;
+        transform-style: preserve-3d;
+        will-change: opacity;
+
+        @include respond-md {
+            width: min(460px, 98vw);
+        }
+    }
+
+    &__led-half {
+        position: absolute;
+        inset: 0;
+        will-change: transform;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 26px rgba(0, 123, 255, 0.28));
+        }
+
+        &--left {
+            clip-path: inset(0 50% 0 0);
+            transform-origin: left center;
+        }
+
+        &--right {
+            clip-path: inset(0 0 0 50%);
+            transform-origin: right center;
+        }
+    }
+
+    &__led-seam {
+        position: absolute;
+        top: 10%;
+        bottom: 10%;
+        left: 50%;
+        width: 18px;
+        transform: translateX(-50%);
+        border-radius: 99px;
+        background: radial-gradient(ellipse at center,
+                #ffffff 0%,
+                rgba(56, 189, 248, 0.85) 45%,
+                rgba(34, 197, 94, 0.35) 75%,
+                transparent 100%);
+        will-change: opacity;
+    }
+
+    /* ---------- STAGE 3: REAL TV MOTHERBOARD + 6 COMPONENT PINS ---------- */
     &__board {
         position: absolute;
+        z-index: 1;
+        width: min(820px, 82vw);
         pointer-events: none;
         will-change: transform, opacity;
+        display: grid;
+        place-items: center;
 
         img {
             display: block;
             width: 100%;
             height: auto;
+            max-height: 68svh;
             object-fit: contain;
+            filter: drop-shadow(0 18px 36px rgba(16, 36, 58, 0.24));
         }
-    }
 
-    &__tv-front {
-        z-index: 4;
-        width: min(640px, 114vw);
-        transform-origin: center center;
-    }
-
-    &__board {
-        z-index: 1;
-        width: min(560px, 94vw);
+        @include respond-md {
+            width: min(470px, 98vw);
+        }
     }
 
     &__hotspots {
@@ -157,67 +389,141 @@
 
     &__pin {
         position: absolute;
-        width: 10px;
-        height: 10px;
+        width: 12px;
+        height: 12px;
         border-radius: 50%;
         background: #ffffff;
-        border: 2px solid #00e5ff;
-        animation: mbPinPulse 1.6s ease-in-out infinite;
+        border: 2.5px solid var(--color-display-blue);
+        animation: mbPinPulse 1.5s ease-in-out infinite;
     }
 
-    // ALWAYS 2x3 DOUBLE GRID (1 2 / 3 4 / 5 6) — MOBILE & DESKTOP
+    /* ---------- STAGE 4A: ANIMATED PCB ENERGY BEAMS ---------- */
+    &__beams {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: min(100%, 560px);
+        margin: auto;
+        pointer-events: none;
+        overflow: visible;
+    }
+
+    /* ---------- STAGE 4B: 2x3 TRUST BOXES GRID ---------- */
     &__grid {
         position: relative;
         z-index: 3;
         width: 100%;
+        height: min(100%, 560px);
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        perspective: 900px;
+
+        @include respond-md {
+            height: 100%;
+            gap: 10px;
+        }
 
         @include respond-sm {
             gap: 8px;
+        }
+    }
+
+    &__rail {
+        position: absolute;
+        right: 22px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 6;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        @include respond-md {
+            display: none;
+        }
+
+        button {
+            width: 11px;
+            height: 11px;
+            padding: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 123, 255, 0.45);
+            background: rgba(255, 255, 255, 0.72);
+            transition: background-color 0.2s ease, height 0.2s ease, box-shadow 0.2s ease;
+
+            &:hover {
+                border-color: var(--color-display-blue);
+                background: #ffffff;
+            }
+
+            &.is-on {
+                height: 28px;
+                border-radius: 8px;
+                background: var(--color-display-blue);
+                border-color: var(--color-display-blue);
+                box-shadow: 0 0 10px rgba(0, 123, 255, 0.35);
+            }
         }
     }
 }
 
 .mb-box {
     min-width: 0;
-    padding: 14px 15px;
-    border-radius: 14px;
-    background: rgba(9, 21, 46, 0.94);
-    border: 1px solid rgba(125, 211, 252, 0.28);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+    min-height: 0;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: var(--color-surface);
+    border: 1px solid rgba(0, 123, 255, 0.18);
+    box-shadow: $shadow-md;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
     will-change: transform, opacity;
 
+    @include respond-md {
+        padding: 12px 12px;
+        border-radius: 13px;
+    }
+
     @include respond-sm {
-        padding: 11px 9px;
-        border-radius: 11px;
+        padding: 10px 9px;
+        border-radius: 12px;
     }
 
     &__head {
         display: flex;
         align-items: center;
-        gap: 7px;
-        margin-bottom: 5px;
+        gap: 10px;
+        margin-bottom: 6px;
+
+        @include respond-sm {
+            gap: 6px;
+            margin-bottom: 5px;
+        }
     }
 
     &__icon {
-        width: 26px;
-        height: 26px;
-        border-radius: 7px;
-        background: linear-gradient(135deg, #0066ff 0%, #00b8d9 100%);
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--color-display-blue) 0%, var(--color-display-blue-dark) 100%);
         color: #ffffff;
         display: grid;
         place-items: center;
         flex-shrink: 0;
 
+        svg {
+            width: 18px;
+            height: 18px;
+        }
+
         @include respond-sm {
-            width: 22px;
-            height: 22px;
-            border-radius: 6px;
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
 
             svg {
                 width: 13px;
@@ -231,73 +537,79 @@
     }
 
     h3 {
-        color: #ffffff;
-        font-size: clamp(0.76rem, 2.2vw, 1.02rem);
+        color: var(--color-text-primary);
+        font-size: clamp(0.82rem, 1.55vw, 1.18rem);
         line-height: 1.18;
     }
 
     p {
-        color: #b6c9ea;
-        font-size: clamp(0.66rem, 1.6vw, 0.82rem);
+        color: var(--color-text-secondary);
+        font-size: clamp(0.68rem, 1.15vw, 0.92rem);
         font-weight: 600;
-        line-height: 1.38;
+        line-height: 1.42;
     }
 
     &--youtube {
-        border-color: rgba(255, 68, 68, 0.45);
+        border-color: rgba(255, 0, 0, 0.24);
     }
 
     &--showroom {
-        border-color: rgba(0, 212, 255, 0.45);
+        border-color: rgba(0, 123, 255, 0.28);
     }
 
     &__yt-btn {
-        margin-top: 8px;
+        margin-top: 10px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 5px;
-        height: 28px;
-        padding: 0 10px;
+        gap: 6px;
+        height: 34px;
+        padding: 0 12px;
         border-radius: $radius-pill;
         background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
         color: #ffffff;
-        font-size: 0.68rem;
+        font-size: 0.78rem;
         font-weight: 800;
         white-space: nowrap;
         width: 100%;
 
         @include respond-sm {
-            height: 26px;
-            font-size: 0.62rem;
+            margin-top: 7px;
+            height: 28px;
+            font-size: 0.64rem;
         }
     }
 
     &__shop-actions {
-        margin-top: 7px;
+        margin-top: 9px;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 5px;
+
+        @include respond-sm {
+            margin-top: 7px;
+            gap: 4px;
+        }
     }
 
     &__call-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        height: 26px;
-        padding: 0 8px;
+        gap: 5px;
+        height: 32px;
+        padding: 0 10px;
         border-radius: $radius-pill;
-        background: linear-gradient(135deg, #0066ff 0%, #00b8d9 100%);
+        background: linear-gradient(135deg, var(--color-display-blue) 0%, var(--color-display-blue-dark) 100%);
         color: #ffffff;
-        font-size: 0.66rem;
+        font-size: 0.76rem;
         font-weight: 800;
         white-space: nowrap;
         width: 100%;
 
         @include respond-sm {
-            height: 25px;
-            font-size: 0.62rem;
+            height: 27px;
+            font-size: 0.64rem;
         }
     }
 
@@ -305,15 +617,19 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: 5px;
         font-family: $font-mono;
-        font-size: 0.58rem;
+        font-size: 0.68rem;
         font-weight: 700;
-        color: #93c5fd;
+        color: var(--color-text-secondary);
         white-space: nowrap;
 
+        @include respond-sm {
+            font-size: 0.58rem;
+        }
+
         a:hover {
-            color: #ffffff;
+            color: var(--color-display-blue-dark);
         }
     }
 }

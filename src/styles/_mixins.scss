@@ -1,15 +1,13 @@
 @use 'tokens' as *;
 
-@mixin glass-panel($blur: 14px) {
+@mixin glass-panel($blur: 0px) {
     background: $bg-glass;
-    backdrop-filter: blur($blur);
-    -webkit-backdrop-filter: blur($blur);
-    border-bottom: 1px solid rgba(186, 230, 253, 0.7);
+    border-bottom: 1px solid $border-light;
 }
 
 @mixin card-3d-lift {
     background: $bg-surface;
-    border: 1.5px solid $border-light;
+    border: 1px solid $border-light;
     border-radius: $radius-lg;
     box-shadow: $shadow-sm;
     transition:
@@ -18,9 +16,9 @@
         border-color 0.28s ease;
 
     &:hover {
-        transform: translateY(-6px);
+        transform: translateY(-4px);
         box-shadow: $shadow-lg;
-        border-color: $color-primary;
+        border-color: rgba(0, 123, 255, 0.38);
     }
 }
 
@@ -49,7 +47,7 @@
 }
 
 @mixin gradient-text {
-    background: linear-gradient(125deg, $color-primary 0%, $color-aqua 100%);
+    background: linear-gradient(125deg, var(--color-display-blue) 0%, var(--color-display-blue-dark) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

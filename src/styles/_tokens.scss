@@ -1,43 +1,47 @@
-// 100% Bright White + Electric Blue Studio Palette (Seamless Navbar, Body & Footer)
-$bg-canvas: #ffffff; // Pure Flagship White
-$bg-surface: #ffffff; // Crisp Card White
-$bg-surface-alt: #f0f7ff; // Cool Ice Blue Studio Tint
-$bg-glass: rgba(255, 255, 255, 0.86); // Frosted White-Blue Glass Navbar
+// 70 / 20 / 10 TV Hardware Colour System (mapped to :root CSS custom properties)
+// 70% T-Con / Backlight — Crystal White
+$bg-canvas: var(--color-tcon-white);
+$bg-surface: var(--color-surface);
+$bg-surface-alt: var(--color-surface-soft);
+$bg-glass: rgba(255, 255, 255, 0.96);
 
-// Electric Blue & Cyan Glow Accents
-$color-primary: #0066ff; // Electric Royal Blue
-$color-primary-dark: #0047cc;
-$color-primary-soft: #e6f0ff;
+// 20% Active TV Display — Electric Blue
+$color-primary: var(--color-display-blue);
+$color-primary-dark: var(--color-display-blue-dark);
+$color-primary-soft: var(--color-display-blue-soft);
 
-$color-aqua: #00b8d9; // Glowing Cyan Accent
-$color-aqua-soft: #e0f9ff;
+// 10% TV Motherboard PCB — Emerald Green
+$color-aqua: var(--color-motherboard-green);
+$color-aqua-dark: var(--color-motherboard-green-dark);
+$color-aqua-soft: var(--color-motherboard-green-soft);
 
-$color-cta: #0066ff; // High-Voltage Blue Primary CTA
-$color-cta-hover: #0047cc;
-$color-cta-soft: #e6f0ff;
+$color-cta: var(--color-display-blue);
+$color-cta-hover: var(--color-display-blue-dark);
+$color-cta-soft: var(--color-display-blue-soft);
 
 // Semantic Status Colors
-$color-success: #10b981;
-$color-success-soft: #d1fae5;
-$color-warning: #f59e0b;
+$color-success: var(--color-motherboard-green);
+$color-success-dark: var(--color-motherboard-green-dark);
+$color-success-soft: var(--color-motherboard-green-soft);
+$color-warning: #d97706;
 $color-warning-soft: #fef3c7;
-$color-danger: #ef4444;
+$color-danger: #dc2626;
 $color-danger-soft: #fee2e2;
 
-// High-Contrast Extra-Bold Typography Colors
-$text-ink: #071326; // Deep Electric Obsidian Ink
-$text-secondary: #2b3d59; // Strong Readable Blue-Slate
-$text-muted: #5a6f8f;
+// Apple-inspired High-Contrast Typography Colors
+$text-ink: var(--color-text-primary);
+$text-secondary: var(--color-text-secondary);
+$text-muted: var(--color-text-secondary);
 
-// Borders & Glowing Blue Shadows
-$border-light: rgba(0, 102, 255, 0.12);
-$border-cool: rgba(0, 102, 255, 0.28);
+// Crisp Hairline Borders & Layered Apple Elevation Shadows
+$border-light: var(--color-border);
+$border-cool: rgba(0, 123, 255, 0.24);
 
-$shadow-sm: 0 4px 14px rgba(0, 102, 255, 0.07);
-$shadow-md: 0 14px 36px rgba(0, 102, 255, 0.11);
-$shadow-lg: 0 24px 56px rgba(0, 102, 255, 0.16);
-$shadow-glow: 0 0 28px rgba(0, 184, 217, 0.36), 0 0 14px rgba(0, 102, 255, 0.24);
-$shadow-cta: 0 12px 28px rgba(0, 102, 255, 0.34);
+$shadow-sm: 0 2px 10px rgba(16, 36, 58, 0.05), 0 1px 3px rgba(16, 36, 58, 0.04);
+$shadow-md: 0 10px 28px rgba(16, 36, 58, 0.08), 0 2px 8px rgba(0, 123, 255, 0.04);
+$shadow-lg: 0 20px 48px rgba(16, 36, 58, 0.12), 0 4px 16px rgba(0, 123, 255, 0.06);
+$shadow-glow: 0 0 24px rgba(0, 123, 255, 0.18), 0 0 10px rgba(34, 197, 94, 0.14);
+$shadow-cta: 0 8px 20px rgba(0, 123, 255, 0.28);
 
 // Radii & Layout
 $radius-sm: 12px;

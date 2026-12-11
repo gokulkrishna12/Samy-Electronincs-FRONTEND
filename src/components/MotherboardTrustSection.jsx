@@ -27,62 +27,75 @@ const YoutubeSvg = ({ size = 14 }) => (
     </svg>
 );
 
-/* 6 glowing pinpoint hotspots mapped onto real tiny parts of /images/tv-motherboard.png */
-const BOARD_HOTSPOTS = [
-    { id: 'hs-bga', left: '42%', top: '49%' },      // Central BGA IC processor
-    { id: 'hs-lvds', left: '43%', top: '20%' },     // Top gold LVDS/backlight socket
-    { id: 'hs-smd', left: '20%', top: '34%' },      // Left SMD resistor & IC cluster
-    { id: 'hs-cap', left: '67%', top: '23%' },      // Silver electrolytic capacitors
-    { id: 'hs-hdmi', left: '34%', top: '83%' },     // Bottom shielded HDMI ports
-    { id: 'hs-coil', left: '84%', top: '57%' },     // Copper inductor coils & power stage
-];
+/* Exact thresholds so clicking any dot lands on that exact box and keeps that dot active */
+const STEP_THRESHOLDS = [0, 0.53, 0.6, 0.67, 0.74, 0.81];
 
-/* 6 Trust Boxes arranged in 2x3 grid (1 2 / 3 4 / 5 6), launching from the real motherboard parts */
+/* 6 real physical parts on /images/tv-motherboard.png -> 6 Trust Boxes in 2x3 grid */
 const BOXES = [
     {
         id: 'repair',
         title: 'Chip-Level Repair',
         desc: 'BGA IC rework, HDMI/USB & power board repair.',
         Icon: Cpu,
-        fromX: 52,
-        fromY: 88,
-        range: [0.28, 0.46],
+        // Launches straight out of the central BGA processor IC
+        spot: { left: '42%', top: '49%' },
+        beamPath: 'M445 296 L365 215 L250 100',
+        fromX: '36%',
+        fromY: '95%',
+        range: [0.36, 0.48],
+        targetP: 0.48,
     },
     {
         id: 'backlight',
         title: 'Backlight & Panel',
         desc: 'Original LED strips & dark-screen fault fix.',
         Icon: Sun,
-        fromX: -58,
-        fromY: 46,
-        range: [0.35, 0.53],
+        // Launches straight out of the top gold LVDS / backlight connector
+        spot: { left: '44%', top: '20%' },
+        beamPath: 'M460 186 L610 186 L750 100',
+        fromX: '-58%',
+        fromY: '18%',
+        range: [0.43, 0.55],
+        targetP: 0.55,
     },
     {
         id: 'doorstep',
         title: 'Doorstep Service',
         desc: 'Fast home inspection & pickup across Perambalur.',
         Icon: Home,
-        fromX: 34,
-        fromY: -12,
-        range: [0.43, 0.61],
+        // Launches straight out of the left SMD resistor bank
+        spot: { left: '21%', top: '36%' },
+        beamPath: 'M303 247 L280 274 L250 300',
+        fromX: '-8%',
+        fromY: '-36%',
+        range: [0.5, 0.62],
+        targetP: 0.62,
     },
     {
         id: 'warranty',
         title: '1-Yr Warranty & EMI',
         desc: '1-Year full warranty & 0% Extra Interest TV EMI.',
         Icon: ShieldCheck,
-        fromX: -28,
-        fromY: -28,
-        range: [0.51, 0.69],
+        // Launches straight out of the top-right silver electrolytic capacitors
+        spot: { left: '68%', top: '24%' },
+        beamPath: 'M622 201 L690 250 L750 300',
+        fromX: '-16%',
+        fromY: '-68%',
+        range: [0.57, 0.69],
+        targetP: 0.69,
     },
     {
         id: 'youtube',
         title: 'Real TV Repairs',
         desc: 'Watch live Chinnaru bench diagnostics (8.18K+).',
         Icon: YoutubeSvg,
-        fromX: 46,
-        fromY: -66,
-        range: [0.59, 0.77],
+        // Launches straight out of the bottom shielded HDMI / signal ports
+        spot: { left: '30%', top: '82%' },
+        beamPath: 'M364 422 L310 465 L250 500',
+        fromX: '14%',
+        fromY: '-10%',
+        range: [0.64, 0.76],
+        targetP: 0.76,
         type: 'youtube',
     },
     {
@@ -90,25 +103,50 @@ const BOXES = [
         title: 'Chinnaru Showroom',
         desc: 'Sugar Mill Main Rd, Perambalur (Dt).',
         Icon: MapPin,
-        fromX: -36,
-        fromY: -64,
-        range: [0.67, 0.85],
+        // Launches straight out of the right power transformer & copper coils
+        spot: { left: '80%', top: '52%' },
+        beamPath: 'M704 308 L750 400 L750 500',
+        fromX: '10%',
+        fromY: '-82%',
+        range: [0.71, 0.83],
+        targetP: 0.9,
         type: 'showroom',
     },
 ];
 
+/* Animated PCB copper energy beam connecting each real board part to its emerging box */
+const CircuitBeam = memo(({ item, p }) => {
+    const [start, end] = item.range;
+    const beamStart = Math.max(0.28, start - 0.045);
+    const pathLength = useTransform(p, [beamStart, start + 0.05], [0, 1]);
+    const opacity = useTransform(p, [beamStart, start + 0.03, end + 0.05, end + 0.14], [0, 0.95, 0.75, 0]);
+
+    return (
+        <motion.path
+            d={item.beamPath}
+            fill="none"
+            stroke="url(#mb-beam-grad)"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ pathLength, opacity }}
+        />
+    );
+});
+
 const TrustBox = memo(({ item, p }) => {
     const [start, end] = item.range;
-    const x = useTransform(p, [start, end], [item.fromX, 0]);
-    const y = useTransform(p, [start, end], [item.fromY, 0]);
-    const scale = useTransform(p, [start, start + 0.06, end], [0.16, 0.68, 1]);
-    const opacity = useTransform(p, [start, start + 0.07, end], [0, 1, 1]);
+    const x = useTransform(p, [start, end], [item.fromX, '0%']);
+    const y = useTransform(p, [start, end], [item.fromY, '0%']);
+    const scale = useTransform(p, [start, start + 0.05, end], [0.08, 0.65, 1]);
+    const rotateX = useTransform(p, [start, end], [24, 0]);
+    const opacity = useTransform(p, [start, start + 0.04, end], [0, 1, 1]);
     const Icon = item.Icon;
 
     return (
         <motion.article
             className={`mb-box ${item.type ? `mb-box--${item.type}` : ''}`}
-            style={{ x, y, scale, opacity }}
+            style={{ x, y, scale, rotateX, opacity }}
         >
             <div className="mb-box__head">
                 <div className={`mb-box__icon ${item.type === 'youtube' ? 'is-yt' : ''}`}>
@@ -145,26 +183,58 @@ const MotherboardTrustSection = () => {
     const reduce = useReducedMotion();
     const sectionRef = useRef(null);
     const [done, setDone] = useState(reduce);
+    const [activeIdx, setActiveIdx] = useState(reduce ? BOXES.length - 1 : 0);
 
     const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
-    const smoothP = useSpring(scrollYProgress, { stiffness: 185, damping: 28, mass: 0.25 });
+    const smoothP = useSpring(scrollYProgress, { stiffness: 175, damping: 28, mass: 0.25 });
     const fixedP = useMotionValue(1);
     const p = reduce ? fixedP : smoothP;
 
     useMotionValueEvent(scrollYProgress, 'change', (v) => {
         if (reduce) return;
-        const isDone = v >= 0.86;
+
+        const isDone = v >= 0.84;
         setDone((prev) => (prev === isDone ? prev : isDone));
+
+        let idx = 0;
+        for (let i = 0; i < STEP_THRESHOLDS.length; i += 1) {
+            if (v >= STEP_THRESHOLDS[i]) idx = i;
+        }
+        setActiveIdx((prev) => (prev === idx ? prev : idx));
     });
 
-    // Phase 1: Original Front LED TV zooms straight toward the viewer & disappears through the screen
-    const tvFrontScale = useTransform(p, [0, 0.26], [1, 2.65]);
-    const tvFrontOpacity = useTransform(p, [0, 0.14, 0.25], [1, 0.95, 0]);
+    /* ---------- STAGE 1: Realistic 4K TV Mould + Stand Opens Up ---------- */
+    const tvGlassRotateX = useTransform(p, [0.01, 0.2], [0, 32]);
+    const tvGlassY = useTransform(p, [0.01, 0.2], ['0%', '-34%']);
+    const tvGlassScale = useTransform(p, [0.01, 0.2], [1, 1.38]);
+    const tvGlassOpacity = useTransform(p, [0.02, 0.13, 0.2], [1, 0.9, 0]);
 
-    // Phase 2: Real TV Motherboard & Chip emerges from behind the display, then softens as 6 boxes land
-    const boardScale = useTransform(p, [0.1, 0.3, 0.68, 0.88], [0.68, 1.08, 1.02, 0.92]);
-    const boardOpacity = useTransform(p, [0.08, 0.24, 0.6, 0.86], [0, 1, 0.92, 0.18]);
-    const hotspotOpacity = useTransform(p, [0.22, 0.32, 0.7, 0.84], [0, 1, 0.9, 0]);
+    const tvStandY = useTransform(p, [0.01, 0.16], ['0%', '135%']);
+    const tvStandOpacity = useTransform(p, [0.01, 0.14], [1, 0]);
+
+    /* ---------- STAGE 2: Real LED Backlight Lights Split Left & Right ---------- */
+    const ledWrapOpacity = useTransform(p, [0.09, 0.17, 0.31, 0.37], [0, 1, 0.95, 0]);
+    const ledLeftX = useTransform(p, [0.16, 0.36], ['0%', '-62%']);
+    const ledLeftRotateY = useTransform(p, [0.16, 0.36], [0, 26]);
+    const ledRightX = useTransform(p, [0.16, 0.36], ['0%', '62%']);
+    const ledRightRotateY = useTransform(p, [0.16, 0.36], [0, -26]);
+    const ledSeamFlash = useTransform(p, [0.14, 0.22, 0.32], [0, 1, 0]);
+
+    /* ---------- STAGE 3: Real Emerald-Green Motherboard Zoom + Energy Pins ---------- */
+    const boardScale = useTransform(p, [0.16, 0.35, 0.72, 0.88], [0.7, 1.1, 1.04, 0.94]);
+    const boardRotateX = useTransform(p, [0.16, 0.35], [18, 0]);
+    const boardOpacity = useTransform(p, [0.15, 0.3, 0.66, 0.86], [0, 1, 0.92, 0.2]);
+    const hotspotOpacity = useTransform(p, [0.28, 0.36, 0.76, 0.86], [0, 1, 0.95, 0]);
+
+    const jumpToBox = (targetP) => {
+        const el = sectionRef.current;
+        if (!el) return;
+        const scrollable = Math.max(0, el.offsetHeight - window.innerHeight);
+        window.scrollTo({
+            top: el.offsetTop + targetP * scrollable,
+            behavior: reduce ? 'auto' : 'smooth',
+        });
+    };
 
     const skip = () => {
         const el = sectionRef.current;
@@ -172,14 +242,33 @@ const MotherboardTrustSection = () => {
     };
 
     return (
-        <section ref={sectionRef} className={`mb-stage ${reduce ? 'is-static' : ''}`} aria-label="Why Families Trust Samy Electronics">
+        <section
+            ref={sectionRef}
+            className={`mb-stage ${reduce ? 'is-static' : ''}`}
+            aria-label="Why Families Trust Samy Electronics"
+        >
             <div className="mb-stage__sticky">
                 <motion.div className="mb-stage__progress" style={{ scaleX: p }} aria-hidden="true" />
 
                 <header className="mb-stage__head">
-                    <h2>
-                        Why Families Trust <span className="mb-stage__accent">Samy Electronics</span>
-                    </h2>
+                    <div className="mb-stage__title-group">
+                        <h2>
+                            Why Families Trust <span className="mb-stage__accent">Samy Electronics</span>
+                        </h2>
+
+                        <div className="mb-stage__dots" aria-label="Scroll progress steps">
+                            {BOXES.map((box, idx) => (
+                                <button
+                                    key={box.id}
+                                    type="button"
+                                    className={idx === activeIdx ? 'is-on' : ''}
+                                    onClick={() => jumpToBox(box.targetP)}
+                                    aria-label={box.title}
+                                />
+                            ))}
+                        </div>
+                    </div>
+
                     {!done && (
                         <button type="button" className="mb-stage__skip" onClick={skip}>
                             Skip <ChevronsDown size={13} />
@@ -188,42 +277,137 @@ const MotherboardTrustSection = () => {
                 </header>
 
                 <div className="mb-stage__arena">
-                    {/* LAYER A: FRONT LED TV DISPLAY (ZOOMS TOWARD SCREEN & DISAPPEARS) */}
+                    {/* STAGE 1: COMPLETE REALISTIC 4K TV MOULD + METALLIC PEDESTAL STAND */}
+                    {!reduce && (
+                        <div className="mb-stage__tv-unit" aria-hidden="true">
+                            <motion.div
+                                className="mb-stage__tv-shell"
+                                style={{
+                                    rotateX: tvGlassRotateX,
+                                    y: tvGlassY,
+                                    scale: tvGlassScale,
+                                    opacity: tvGlassOpacity,
+                                }}
+                            >
+                                <div className="mb-stage__tv-chassis">
+                                    <div className="mb-stage__tv-bezel">
+                                        <div className="mb-stage__tv-screen">
+                                            <img
+                                                src="/images/tv-boot-bg.png"
+                                                alt=""
+                                                className="mb-stage__tv-display-img"
+                                                draggable={false}
+                                                decoding="async"
+                                            />
+                                            <div className="mb-stage__tv-glass-sheen" />
+                                        </div>
+                                        <div className="mb-stage__tv-chin">
+                                            <span className="mb-stage__tv-brand">SAMY 4K UHD</span>
+                                            <span className="mb-stage__tv-led" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </motion.div>
+
+                            <motion.div
+                                className="mb-stage__tv-stand"
+                                style={{ y: tvStandY, opacity: tvStandOpacity }}
+                            >
+                                <img
+                                    src="/images/tv-stand.png"
+                                    alt=""
+                                    className="mb-stage__tv-stand-img"
+                                    draggable={false}
+                                    decoding="async"
+                                />
+                                <div className="mb-stage__tv-stand-shadow" />
+                            </motion.div>
+                        </div>
+                    )}
+
+                    {/* STAGE 2: REAL LED BACKLIGHT LIGHTS SPLITTING LEFT & RIGHT */}
                     {!reduce && (
                         <motion.div
-                            className="mb-stage__tv-front"
-                            style={{ scale: tvFrontScale, opacity: tvFrontOpacity }}
+                            className="mb-stage__led-split"
+                            style={{ opacity: ledWrapOpacity }}
                             aria-hidden="true"
                         >
-                            <img src="/images/tv-front.png" alt="" draggable={false} decoding="async" />
+                            <motion.div
+                                className="mb-stage__led-half mb-stage__led-half--left"
+                                style={{ x: ledLeftX, rotateY: ledLeftRotateY }}
+                            >
+                                <img src="/images/tv-led.png" alt="" draggable={false} decoding="async" />
+                            </motion.div>
+                            <motion.div
+                                className="mb-stage__led-half mb-stage__led-half--right"
+                                style={{ x: ledRightX, rotateY: ledRightRotateY }}
+                            >
+                                <img src="/images/tv-led.png" alt="" draggable={false} decoding="async" />
+                            </motion.div>
+                            <motion.div className="mb-stage__led-seam" style={{ opacity: ledSeamFlash }} />
                         </motion.div>
                     )}
 
-                    {/* LAYER B: REAL TV MOTHERBOARD & CHIP INSIDE + 6 GLOWING TINY PART PINS */}
+                    {/* STAGE 3: REAL TV MOTHERBOARD + 6 LIVE COMPONENT ENERGY PINS */}
                     <motion.div
                         className="mb-stage__board"
-                        style={{ scale: boardScale, opacity: boardOpacity }}
+                        style={{ scale: boardScale, rotateX: boardRotateX, opacity: boardOpacity }}
                         aria-hidden="true"
                     >
                         <img src="/images/tv-motherboard.png" alt="" draggable={false} decoding="async" />
                         <motion.div className="mb-stage__hotspots" style={{ opacity: hotspotOpacity }}>
-                            {BOARD_HOTSPOTS.map((spot) => (
+                            {BOXES.map((box) => (
                                 <span
-                                    key={spot.id}
+                                    key={box.id}
                                     className="mb-stage__pin"
-                                    style={{ left: spot.left, top: spot.top }}
+                                    style={{ left: box.spot.left, top: box.spot.top }}
                                 />
                             ))}
                         </motion.div>
                     </motion.div>
 
-                    {/* LAYER C: 6 TRUST BOXES IN 2x3 DOUBLE GRID (1 2 / 3 4 / 5 6) */}
+                    {/* STAGE 4A: ANIMATED PCB CIRCUIT ENERGY BEAMS FROM EACH COMPONENT TO ITS BOX */}
+                    {!reduce && (
+                        <svg
+                            viewBox="0 0 1000 600"
+                            preserveAspectRatio="none"
+                            className="mb-stage__beams"
+                            aria-hidden="true"
+                        >
+                            <defs>
+                                <linearGradient id="mb-beam-grad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stopColor="#22C55E" />
+                                    <stop offset="55%" stopColor="#007BFF" />
+                                    <stop offset="100%" stopColor="#38BDF8" />
+                                </linearGradient>
+                            </defs>
+                            {BOXES.map((box) => (
+                                <CircuitBeam key={box.id} item={box} p={p} />
+                            ))}
+                        </svg>
+                    )}
+
+                    {/* STAGE 4B: 6 TRUST BOXES BURSTING OUT OF EACH MOTHERBOARD PART INTO 2x3 GRID */}
                     <div className="mb-stage__grid">
                         {BOXES.map((item) => (
                             <TrustBox key={item.id} item={item} p={p} />
                         ))}
                     </div>
                 </div>
+
+                {/* Desktop right-side vertical step dots rail */}
+                <nav className="mb-stage__rail" aria-label="Jump to trust pillar">
+                    {BOXES.map((box, idx) => (
+                        <button
+                            key={box.id}
+                            type="button"
+                            className={idx === activeIdx ? 'is-on' : ''}
+                            onClick={() => jumpToBox(box.targetP)}
+                            aria-label={box.title}
+                            title={box.title}
+                        />
+                    ))}
+                </nav>
             </div>
         </section>
     );

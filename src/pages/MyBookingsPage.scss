@@ -94,8 +94,8 @@
         margin-top: 14px;
         padding: 10px 14px;
         border-radius: $radius-sm;
-        background: $color-success-soft;
-        color: #047857;
+        background: var(--color-motherboard-green-soft);
+        color: var(--color-motherboard-green-dark);
         font-size: 0.88rem;
         font-weight: 700;
         display: flex;

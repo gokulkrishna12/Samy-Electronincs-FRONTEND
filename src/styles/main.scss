@@ -2,6 +2,28 @@
 @use 'animations';
 @use 'mixins' as *;
 
+:root {
+    /* 70% T-Con / Backlight — Crystal White */
+    --color-tcon-white: #F8FAFF;
+    --color-surface: #FFFFFF;
+    --color-surface-soft: #F1F6FD;
+
+    /* 20% Active TV Display — Electric Blue */
+    --color-display-blue: #007BFF;
+    --color-display-blue-dark: #0056CC;
+    --color-display-blue-soft: #EBF4FF;
+
+    /* 10% TV Motherboard PCB — Emerald Green */
+    --color-motherboard-green: #22C55E;
+    --color-motherboard-green-dark: #15803D;
+    --color-motherboard-green-soft: #ECFDF3;
+
+    /* Neutrals */
+    --color-text-primary: #10243A;
+    --color-text-secondary: #5B6E84;
+    --color-border: #E2EAF3;
+}
+
 *,
 *::before,
 *::after {
@@ -64,7 +86,7 @@ button {
 }
 
 .gradient-text {
-    background: linear-gradient(120deg, #0066ff 0%, #00b8d9 100%);
+    background: linear-gradient(125deg, var(--color-display-blue) 0%, var(--color-display-blue-dark) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -94,13 +116,13 @@ button {
 .btn-cta {
     @extend .btn;
     @include btn-shimmer;
-    background: linear-gradient(135deg, #0066ff 0%, #00b8d9 100%);
+    background: linear-gradient(135deg, var(--color-display-blue) 0%, var(--color-display-blue-dark) 100%);
     color: #ffffff;
     box-shadow: $shadow-cta;
 
     &:hover:not(:disabled) {
         transform: translateY(-2px);
-        box-shadow: 0 14px 34px rgba(0, 102, 255, 0.45), 0 0 20px rgba(0, 184, 217, 0.4);
+        box-shadow: 0 12px 26px rgba(0, 123, 255, 0.36);
     }
 }
 
@@ -120,31 +142,32 @@ button {
 
 .btn-outline {
     @extend .btn;
-    background: #ffffff;
+    background: var(--color-surface);
     color: $color-primary;
-    border: 2px solid $border-cool;
+    border: 1.5px solid $border-cool;
 
     &:hover:not(:disabled) {
         background: $color-primary-soft;
         border-color: $color-primary;
-        box-shadow: 0 0 18px rgba(0, 102, 255, 0.18);
+        color: $color-primary-dark;
+        box-shadow: 0 4px 14px rgba(0, 123, 255, 0.14);
     }
 }
 
 .btn-whatsapp {
     @extend .btn;
     @include btn-shimmer;
-    background: #16a34a;
+    background: var(--color-motherboard-green-dark);
     color: #ffffff;
-    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28);
+    box-shadow: 0 8px 20px rgba(21, 128, 61, 0.24);
 
     &:hover:not(:disabled) {
-        background: #15803d;
+        background: #166534;
         transform: translateY(-2px);
     }
 }
 
-// Glowing Hardware Pill Badges
+// Precision Hardware Pill Badges
 .pill-badge {
     display: inline-flex;
     align-items: center;
@@ -157,45 +180,37 @@ button {
     letter-spacing: 0.02em;
     background: $color-primary-soft;
     color: $color-primary-dark;
-    border: 1.5px solid $border-cool;
-
-    svg {
-        filter: drop-shadow(0 0 5px rgba(0, 102, 255, 0.45));
-    }
+    border: 1px solid rgba(0, 123, 255, 0.22);
 
     &.aqua {
-        background: $color-aqua-soft;
-        color: #006d80;
-        border-color: rgba(0, 184, 217, 0.35);
-
-        svg {
-            filter: drop-shadow(0 0 5px rgba(0, 184, 217, 0.55));
-        }
+        background: var(--color-motherboard-green-soft);
+        color: var(--color-motherboard-green-dark);
+        border-color: rgba(34, 197, 94, 0.32);
     }
 
     &.orange {
-        background: #eef6ff;
-        color: $color-primary;
-        border-color: rgba(0, 102, 255, 0.35);
+        background: $color-primary-soft;
+        color: $color-primary-dark;
+        border-color: rgba(0, 123, 255, 0.26);
     }
 
     &.green {
         background: $color-success-soft;
-        color: #047857;
-        border-color: rgba(16, 185, 129, 0.35);
+        color: var(--color-motherboard-green-dark);
+        border-color: rgba(34, 197, 94, 0.34);
     }
 
     &.danger {
         background: $color-danger-soft;
         color: #b91c1c;
-        border-color: rgba(239, 68, 68, 0.35);
+        border-color: rgba(220, 38, 38, 0.28);
     }
 }
 
 .spinner {
     width: 24px;
     height: 24px;
-    border: 3px solid rgba(0, 102, 255, 0.18);
+    border: 3px solid var(--color-display-blue-soft);
     border-top-color: $color-primary;
     border-radius: 50%;
     animation: spinSmooth 0.75s linear infinite;

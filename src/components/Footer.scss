@@ -3,8 +3,8 @@
 
 .footer {
     margin-top: 0;
-    background: linear-gradient(180deg, #f0f7ff 0%, #e6f2ff 100%);
-    border-top: 1.5px solid $border-cool;
+    background: var(--color-surface-soft);
+    border-top: 1px solid $border-light;
     padding: 30px 0 22px;
     color: $text-secondary;
 
@@ -43,7 +43,7 @@
             font-family: $font-mono;
             font-size: 0.68rem;
             font-weight: 700;
-            color: $color-primary;
+            color: $color-primary-dark;
         }
     }
 
@@ -52,8 +52,8 @@
         height: 34px;
         border-radius: 9px;
         object-fit: contain;
-        background: #ffffff;
-        border: 1.5px solid $border-cool;
+        background: $bg-surface;
+        border: 1px solid $border-light;
     }
 
     &__desc,
@@ -83,8 +83,8 @@
         gap: 5px;
         padding: 4px 10px;
         border-radius: $radius-pill;
-        background: #ffffff;
-        border: 1px solid $border-cool;
+        background: $bg-surface;
+        border: 1px solid $border-light;
         font-size: 0.7rem;
         font-weight: 800;
         color: $color-primary-dark;
@@ -96,7 +96,7 @@
         text-transform: uppercase;
         letter-spacing: 0.05em;
         margin-bottom: 8px;
-        color: $color-primary-dark;
+        color: $text-ink;
 
         @include respond-sm {
             margin-bottom: 5px;
@@ -203,7 +203,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: $text-ink;
+        color: var(--color-motherboard-green-dark);
         font-weight: 800;
     }
 

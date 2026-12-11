@@ -48,12 +48,11 @@ const PHASES = [
     },
 ];
 
-/* ---------- Photorealistic Hardware Layers (Zero Layout Collapse) ---------- */
 const BackCoverArt = memo(() => (
     <img
         src="/images/tv-back.png"
         alt=""
-        className="tvx-img tvx-img--cover"
+        className="tvx-img tvx-img--back"
         draggable={false}
         decoding="async"
     />
@@ -100,15 +99,13 @@ const LedArt = memo(() => (
     <img
         src="/images/tv-led.png"
         alt=""
-        className="tvx-img tvx-img--cover"
+        className="tvx-img tvx-img--led"
         draggable={false}
         decoding="async"
     />
 ));
 
-const GuideArt = memo(() => (
-    <div className="tvx-guide" aria-hidden="true" />
-));
+const GuideArt = memo(() => <div className="tvx-guide" aria-hidden="true" />);
 
 const PanelArt = memo(({ k }) => {
     const mediaOpacity = useTransform(k, [0, 1], [1, 0.56]);
@@ -144,15 +141,16 @@ const BezelArt = memo(() => (
     </svg>
 ));
 
+// Balanced 3D explode coordinates so no layer ever hits the Navbar or bottom card on laptop or mobile
 const PART_DEFS = [
-    { id: 'back', label: 'Back cover', w: 640, h: 360, cx: 0, cy: 0, tx: 0, ty: -24, tz: -360, z0: 0, start: 0.12, phases: [], Art: BackCoverArt },
-    { id: 'main', label: 'Mainboard & BGA IC', w: 256, h: 170, cx: -146, cy: 36, tx: -305, ty: 102, tz: -230, z0: 1, start: 0.13, phases: [1, 4], Art: MainboardArt },
-    { id: 'power', label: 'SMPS Power board', w: 225, h: 150, cx: 156, cy: -34, tx: 288, ty: -140, tz: -195, z0: 1, start: 0.3, phases: [2], Art: PowerArt },
-    { id: 'tcon', label: 'T-Con board', w: 220, h: 94, cx: 10, cy: 126, tx: 16, ty: 224, tz: -155, z0: 1, start: 0.33, phases: [2], Art: TconArt },
-    { id: 'led', label: 'LED backlight', w: 640, h: 360, cx: 0, cy: 0, tx: 0, ty: 0, tz: -95, z0: 2, start: 0.46, phases: [3], Art: LedArt },
-    { id: 'guide', label: 'Optical diffuser', w: 628, h: 348, cx: 0, cy: 0, tx: 0, ty: 0, tz: -20, z0: 3, start: 0.48, phases: [3], Art: GuideArt },
-    { id: 'panel', label: '4K LCD panel', w: 640, h: 360, cx: 0, cy: 0, tx: 0, ty: 12, tz: 88, z0: 4, start: 0.5, phases: [3], Art: PanelArt },
-    { id: 'bezel', label: 'Front bezel', w: 640, h: 360, cx: 0, cy: 0, tx: 0, ty: 22, tz: 210, z0: 5, start: 0.52, phases: [], Art: BezelArt },
+    { id: 'back', label: 'Back cover', w: 640, h: 360, cx: 0, cy: 0, tx: 0, ty: -18, tz: -320, z0: 0, start: 0.12, phases: [], Art: BackCoverArt },
+    { id: 'main', label: 'Mainboard & BGA IC', w: 256, h: 170, cx: -146, cy: 36, tx: -290, ty: 94, tz: -205, z0: 1, start: 0.13, phases: [1, 4], Art: MainboardArt },
+    { id: 'power', label: 'SMPS Power board', w: 225, h: 150, cx: 156, cy: -34, tx: 274, ty: -116, tz: -175, z0: 1, start: 0.3, phases: [2], Art: PowerArt },
+    { id: 'tcon', label: 'T-Con board', w: 220, h: 94, cx: 10, cy: 126, tx: 16, ty: 196, tz: -140, z0: 1, start: 0.33, phases: [2], Art: TconArt },
+    { id: 'led', label: 'LED backlight', w: 640, h: 360, cx: 0, cy: 0, tx: 0, ty: 0, tz: -85, z0: 2, start: 0.46, phases: [3], Art: LedArt },
+    { id: 'guide', label: 'Optical diffuser', w: 628, h: 348, cx: 0, cy: 0, tx: 0, ty: 0, tz: -18, z0: 3, start: 0.48, phases: [3], Art: GuideArt },
+    { id: 'panel', label: '4K LCD panel', w: 640, h: 360, cx: 0, cy: 0, tx: 0, ty: 8, tz: 78, z0: 4, start: 0.5, phases: [3], Art: PanelArt },
+    { id: 'bezel', label: 'Front bezel', w: 640, h: 360, cx: 0, cy: 0, tx: 0, ty: 14, tz: 178, z0: 5, start: 0.52, phases: [], Art: BezelArt },
 ];
 
 const Part = memo(({ def, p, spreadX, spreadY, spreadZ, active, beam }) => {
@@ -181,7 +179,7 @@ const TvExplodeStage = () => {
     const sectionRef = useRef(null);
     const viewRef = useRef(null);
     const [phase, setPhase] = useState(reduce ? 3 : 0);
-    const [fit, setFit] = useState({ scale: 0.65, narrow: false });
+    const [fit, setFit] = useState({ scale: 0.55, narrow: false });
 
     const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
     const smoothScroll = useSpring(scrollYProgress, { stiffness: 180, damping: 28, mass: 0.25 });
@@ -197,22 +195,24 @@ const TvExplodeStage = () => {
         setPhase((prev) => (prev === idx ? prev : idx));
     });
 
+    // Strict 3D bounding-box fit: guarantees zero Navbar/Card collision on every laptop & phone size
     useEffect(() => {
         const measure = () => {
             const el = viewRef.current;
             if (!el) return;
             const narrow = window.innerWidth < 768;
-            const byWidth = (el.clientWidth - 16) / (narrow ? 840 : 1040);
-            const byHeight = (el.clientHeight - 16) / (narrow ? 560 : 520);
-            setFit({ scale: Math.max(0.32, Math.min(1.06, byWidth, byHeight)), narrow });
+            const byWidth = (el.clientWidth - (narrow ? 16 : 96)) / (narrow ? 740 : 1140);
+            const byHeight = (el.clientHeight - 20) / (narrow ? 540 : 680);
+            const maxScale = narrow ? 0.68 : 0.84;
+            setFit({ scale: Math.max(0.32, Math.min(maxScale, byWidth, byHeight)), narrow });
         };
         measure();
         window.addEventListener('resize', measure);
         return () => window.removeEventListener('resize', measure);
     }, []);
 
-    const rotateY = useTransform(p, [0, 0.12, 0.5, 0.8, 0.94, 1], [-8, -14, -44, -48, -8, -8]);
-    const rotateX = useTransform(p, [0, 0.12, 0.5, 0.8, 0.94, 1], [4, 7, 16, 18, 4, 4]);
+    const rotateY = useTransform(p, [0, 0.12, 0.5, 0.8, 0.94, 1], [-8, -14, -40, -44, -8, -8]);
+    const rotateX = useTransform(p, [0, 0.12, 0.5, 0.8, 0.94, 1], [4, 7, 14, 16, 4, 4]);
     const flash = useTransform(p, [0.88, 0.93, 1], [0, 0.75, 0]);
     const restoredGlow = useTransform(p, [0.9, 0.96], [0, 1]);
 
@@ -228,9 +228,9 @@ const TvExplodeStage = () => {
         if (el) window.scrollTo({ top: el.offsetTop + el.offsetHeight, behavior: reduce ? 'auto' : 'smooth' });
     };
 
-    const spreadX = fit.narrow ? 0.55 : 0.96;
-    const spreadY = fit.narrow ? 0.95 : 0.96;
-    const spreadZ = fit.narrow ? 0.98 : 1.0;
+    const spreadX = fit.narrow ? 0.52 : 0.94;
+    const spreadY = fit.narrow ? 0.88 : 0.92;
+    const spreadZ = fit.narrow ? 0.92 : 0.96;
     const info = PHASES[phase];
 
     return (

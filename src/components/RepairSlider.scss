@@ -28,7 +28,7 @@
 
 .repair {
     padding: 46px 0 42px;
-    background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%);
+    background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
     text-align: center;
     content-visibility: auto;
     contain-intrinsic-size: 1px 650px;
@@ -172,8 +172,8 @@
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background: #22d3ee;
-        box-shadow: 0 0 8px #22d3ee;
+        background: var(--color-motherboard-green);
+        box-shadow: 0 0 8px var(--color-motherboard-green);
     }
 
     // Stand neck mathematically tucked flush behind bottom TV bezel across all screen widths
@@ -224,13 +224,13 @@
         &--after {
             left: 12px;
             color: #ffffff;
-            background: rgba(0, 102, 255, 0.92);
+            background: rgba(0, 123, 255, 0.94);
         }
 
         &--before {
             right: 12px;
             color: #fecaca;
-            background: rgba(20, 8, 12, 0.86);
+            background: rgba(16, 36, 58, 0.88);
             border: 1px solid rgba(248, 113, 113, 0.52);
         }
 
@@ -265,8 +265,8 @@
         z-index: 5;
         width: 3px;
         margin-left: -1.5px;
-        background: linear-gradient(180deg, #67e8f9, #38bdf8 50%, #67e8f9);
-        box-shadow: 0 0 12px 1px rgba(56, 189, 248, 0.85);
+        background: linear-gradient(180deg, #93c5fd, var(--color-display-blue) 50%, #93c5fd);
+        box-shadow: 0 0 12px 1px rgba(0, 123, 255, 0.72);
         outline: none;
     }
 
@@ -280,10 +280,10 @@
         display: grid;
         place-items: center;
         border-radius: 50%;
-        color: #0066ff;
-        background: #ffffff;
-        border: 2.5px solid #38bdf8;
-        box-shadow: 0 4px 14px rgba(0, 102, 255, 0.4);
+        color: var(--color-display-blue);
+        background: var(--color-surface);
+        border: 2.5px solid var(--color-display-blue);
+        box-shadow: 0 4px 14px rgba(0, 123, 255, 0.35);
 
         @include respond-sm {
             width: 34px;

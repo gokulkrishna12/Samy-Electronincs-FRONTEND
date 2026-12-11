@@ -49,12 +49,14 @@
 
 .tvx {
     position: relative;
-    height: 310vh;
-    background: #050b1a;
-    color: #e6f0ff;
+    height: 300vh;
+    background: #e4f0ff;
+    border-top: 1px solid rgba(0, 123, 255, 0.14);
+    border-bottom: 1px solid rgba(0, 123, 255, 0.14);
+    color: var(--color-text-primary);
 
     @include respond-md {
-        height: 250vh;
+        height: 235vh;
     }
 
     &.is-static {
@@ -62,6 +64,7 @@
 
         .tvx__sticky {
             position: relative;
+            top: 0;
             height: auto;
             min-height: 100svh;
         }
@@ -72,27 +75,28 @@
         }
     }
 
+    // Laptop/Desktop: locks flush right below Navbar -> zero top waste & zero bottom card cut
     &__sticky {
         position: sticky;
-        top: 0;
-        height: 100svh;
+        top: 68px;
+        height: calc(100svh - 68px);
         overflow: hidden;
         contain: layout style paint;
         display: grid;
-        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-rows: auto minmax(0, 1fr);
         gap: 8px;
-        padding: 78px 20px 20px;
+        padding: 16px 24px 18px;
         background:
-            radial-gradient(ellipse at 50% 42%, rgba(0, 102, 255, 0.28), transparent 60%),
-            #050b1a;
+            radial-gradient(ellipse at 50% 46%, rgba(255, 255, 255, 0.76) 0%, rgba(0, 123, 255, 0.1) 56%, transparent 80%),
+            linear-gradient(180deg, #e7f2ff 0%, #dcebff 52%, #e9f3ff 100%);
 
-        // Compact vertically-centered stack on mobile -> ZERO giant empty black gaps!
+        // Mobile POV: 100% preserved exactly as aligned
         @include respond-md {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 12px;
-            padding: 66px 12px 16px;
+            top: 0;
+            height: 100svh;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            gap: 8px;
+            padding: 64px 12px 58px;
         }
     }
 
@@ -101,24 +105,24 @@
         inset: auto 0 0 0;
         height: 36%;
         background:
-            linear-gradient(to top, rgba(0, 184, 217, 0.14), transparent 85%),
-            repeating-linear-gradient(90deg, rgba(56, 189, 248, 0.08) 0 1px, transparent 1px 64px);
+            linear-gradient(to top, rgba(0, 123, 255, 0.09), transparent 85%),
+            repeating-linear-gradient(90deg, rgba(0, 123, 255, 0.075) 0 1px, transparent 1px 64px);
         pointer-events: none;
     }
 
     &__progress {
         position: absolute;
-        top: 68px;
+        top: 0;
         left: 0;
         width: 100%;
         height: 3px;
         transform-origin: left center;
         will-change: transform;
-        background: linear-gradient(90deg, #0066ff, #00e5ff);
+        background: linear-gradient(90deg, var(--color-display-blue), var(--color-motherboard-green));
         z-index: 6;
 
-        @include respond-sm {
-            top: 56px;
+        @include respond-md {
+            top: 54px;
         }
     }
 
@@ -132,11 +136,10 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        flex-shrink: 0;
 
         h2 {
-            color: #ffffff;
-            font-size: clamp(1.02rem, 2.8vw, 1.65rem);
+            color: var(--color-text-primary);
+            font-size: clamp(1.04rem, 2.4vw, 1.7rem);
             line-height: 1.18;
             min-width: 0;
         }
@@ -148,37 +151,47 @@
         gap: 4px;
         padding: 6px 12px;
         border-radius: $radius-pill;
-        border: 1px solid rgba(125, 211, 252, 0.4);
-        background: rgba(8, 20, 46, 0.88);
-        color: #cfe4ff;
+        border: 1px solid rgba(0, 123, 255, 0.22);
+        background: var(--color-surface);
+        color: var(--color-text-primary);
+        box-shadow: $shadow-sm;
         font-weight: 800;
         font-size: 0.72rem;
         white-space: nowrap;
         flex-shrink: 0;
 
         &:hover {
-            background: rgba(0, 102, 255, 0.4);
+            background: var(--color-display-blue-soft);
+            color: var(--color-display-blue-dark);
+            border-color: rgba(0, 123, 255, 0.42);
         }
     }
 
+    // Laptop/Desktop: bold flagship TV presence with safe clearance from top heading & bottom-left card
     &__view {
         position: relative;
         display: grid;
         place-items: center;
         min-height: 0;
         width: 100%;
+        height: 100%;
+        transform: translate3d(20px, -10px, 0) scale(1.24);
+        transform-origin: center center;
 
-        // Tight fixed-band height on mobile so TV sits snugly between Header and Card
+        @media (min-width: 1280px) {
+            transform: translate3d(28px, -12px, 0) scale(1.3);
+        }
+
+        // Mobile POV: zero extra transform -> stays identically aligned
         @include respond-md {
-            flex: 0 0 auto;
-            height: clamp(220px, 42svh, 310px);
+            transform: none;
         }
     }
 
     &__scale {
         width: 0;
         height: 0;
-        perspective: 1400px;
+        perspective: 1800px;
         transform-origin: center;
     }
 
@@ -193,7 +206,7 @@
     &__flash {
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.65), transparent 55%);
+        background: radial-gradient(circle at 50% 50%, rgba(0, 123, 255, 0.22), transparent 55%);
         pointer-events: none;
         will-change: opacity;
     }
@@ -204,47 +217,61 @@
         top: -260px;
         width: 840px;
         height: 520px;
-        background: radial-gradient(ellipse at center, rgba(0, 184, 217, 0.4) 0%, rgba(0, 102, 255, 0.16) 45%, transparent 72%);
+        background: radial-gradient(ellipse at center, rgba(0, 123, 255, 0.16) 0%, rgba(34, 197, 94, 0.08) 46%, transparent 72%);
         transform: translateZ(-20px);
         pointer-events: none;
         will-change: opacity;
     }
 
+    // Desktop: floats cleanly at bottom-left so middle TV gets the entire viewport height
     &__card-wrap {
-        position: relative;
-        z-index: 4;
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        bottom: 18px;
+        z-index: 5;
         max-width: $container-max;
-        width: 100%;
         margin: 0 auto;
         display: flex;
         justify-content: flex-start;
-        flex-shrink: 0;
+        pointer-events: none;
 
         @include respond-md {
+            position: relative;
+            left: auto;
+            right: auto;
+            bottom: auto;
+            width: 100%;
             justify-content: center;
+            pointer-events: auto;
         }
     }
 
     &__card {
-        width: min(440px, 100%);
-        padding: 14px 16px;
+        width: min(370px, 34vw);
+        padding: 13px 16px;
         border-radius: 16px;
-        background: rgba(8, 20, 46, 0.94);
-        border: 1px solid rgba(125, 211, 252, 0.32);
-        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(0, 123, 255, 0.18);
+        box-shadow: $shadow-md;
+        pointer-events: auto;
         animation: tvxCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 
+        @include respond-md {
+            width: min(440px, 100%);
+        }
+
         h3 {
-            color: #ffffff;
-            font-size: clamp(0.95rem, 2.4vw, 1.16rem);
+            color: var(--color-text-primary);
+            font-size: clamp(0.94rem, 1.4vw, 1.12rem);
             margin-bottom: 4px;
         }
 
         p {
-            color: #b6c9ea;
-            font-size: clamp(0.76rem, 1.7vw, 0.86rem);
+            color: var(--color-text-secondary);
+            font-size: clamp(0.75rem, 1.1vw, 0.84rem);
             font-weight: 600;
-            line-height: 1.44;
+            line-height: 1.42;
         }
     }
 
@@ -252,7 +279,7 @@
         display: none;
         align-items: center;
         gap: 6px;
-        margin-bottom: 8px;
+        margin-bottom: 7px;
 
         @include respond-md {
             display: flex;
@@ -264,12 +291,12 @@
             padding: 0;
             border-radius: 99px;
             border: none;
-            background: rgba(125, 211, 252, 0.3);
+            background: rgba(0, 123, 255, 0.25);
             transition: width 0.2s ease, background-color 0.2s ease;
 
             &.is-on {
                 width: 22px;
-                background: #38bdf8;
+                background: var(--color-display-blue);
             }
         }
     }
@@ -279,16 +306,16 @@
         flex-wrap: wrap;
         gap: 6px;
         list-style: none;
-        margin-top: 8px;
+        margin-top: 7px;
 
         li {
             padding: 3px 9px;
             border-radius: $radius-pill;
             font-size: 0.7rem;
             font-weight: 800;
-            color: #7dd3fc;
-            border: 1px solid rgba(125, 211, 252, 0.36);
-            background: rgba(0, 102, 255, 0.16);
+            color: var(--color-display-blue-dark);
+            border: 1px solid rgba(0, 123, 255, 0.22);
+            background: var(--color-display-blue-soft);
         }
     }
 
@@ -296,7 +323,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        margin-top: 10px;
+        margin-top: 9px;
 
         .btn-cta {
             height: 36px;
@@ -311,7 +338,7 @@
         right: 22px;
         top: 50%;
         transform: translateY(-50%);
-        z-index: 4;
+        z-index: 5;
         display: flex;
         flex-direction: column;
         gap: 12px;
@@ -325,15 +352,21 @@
             height: 11px;
             padding: 0;
             border-radius: 50%;
-            border: 2px solid rgba(125, 211, 252, 0.6);
-            background: transparent;
-            transition: background-color 0.2s ease, height 0.2s ease;
+            border: 2px solid rgba(0, 123, 255, 0.45);
+            background: rgba(255, 255, 255, 0.72);
+            transition: background-color 0.2s ease, height 0.2s ease, box-shadow 0.2s ease;
+
+            &:hover {
+                border-color: var(--color-display-blue);
+                background: #ffffff;
+            }
 
             &.is-on {
                 height: 28px;
                 border-radius: 8px;
-                background: #38bdf8;
-                border-color: #38bdf8;
+                background: var(--color-display-blue);
+                border-color: var(--color-display-blue);
+                box-shadow: 0 0 10px rgba(0, 123, 255, 0.35);
             }
         }
     }
@@ -356,7 +389,7 @@
 
     &.is-active {
         border-radius: 10px;
-        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.85), 0 0 22px rgba(56, 189, 248, 0.4);
+        box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.85), 0 0 20px rgba(0, 123, 255, 0.24);
     }
 
     &__tag {
@@ -369,9 +402,10 @@
         border-radius: $radius-pill;
         font-size: 13px;
         font-weight: 800;
-        color: #e6f0ff;
-        background: rgba(5, 11, 26, 0.92);
-        border: 1px solid rgba(125, 211, 252, 0.55);
+        color: var(--color-text-primary);
+        background: var(--color-surface);
+        border: 1px solid rgba(0, 123, 255, 0.18);
+        box-shadow: $shadow-sm;
         pointer-events: none;
 
         @include respond-sm {
@@ -432,11 +466,12 @@
     width: 100%;
     height: 100%;
     border-radius: 10px;
-    border: 2px solid rgba(186, 230, 253, 0.72);
+    border: 2px solid rgba(0, 123, 255, 0.35);
     background: linear-gradient(125deg,
-            rgba(255, 255, 255, 0.24) 0%,
-            rgba(186, 230, 253, 0.08) 45%,
-            rgba(56, 189, 248, 0.16) 100%);
+            rgba(255, 255, 255, 0.82) 0%,
+            rgba(235, 244, 255, 0.58) 45%,
+            rgba(0, 123, 255, 0.14) 100%);
+    box-shadow: 0 6px 20px rgba(16, 36, 58, 0.08);
     pointer-events: none;
 }
 
@@ -486,7 +521,7 @@
         height: 58px;
         margin: -29px 0 0 -29px;
         border-radius: 8px;
-        background: radial-gradient(circle, rgba(251, 191, 36, 0.85) 0%, rgba(245, 158, 11, 0) 72%);
+        background: radial-gradient(circle, rgba(0, 123, 255, 0.75) 0%, rgba(0, 123, 255, 0) 72%);
     }
 
     &__ring {
@@ -495,7 +530,7 @@
         width: 72px;
         height: 72px;
         border-radius: 50%;
-        border: 3px solid #fbbf24;
+        border: 3px solid var(--color-display-blue);
         will-change: transform, opacity;
     }
 
@@ -504,7 +539,7 @@
         left: 3%;
         width: 94%;
         height: 3px;
-        background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+        background: linear-gradient(90deg, transparent, var(--color-motherboard-green), transparent);
         will-change: transform;
     }
 
@@ -513,7 +548,7 @@
         bottom: 51%;
         width: 8px;
         height: 240px;
-        background: linear-gradient(to top, #fde68a, rgba(251, 191, 36, 0));
+        background: linear-gradient(to top, var(--color-display-blue), rgba(0, 123, 255, 0));
     }
 
     &.is-beam {

@@ -19,8 +19,8 @@
     }
 
     .emi-receipt-banner {
-        background: $color-success-soft;
-        border: 2px solid #34d399;
+        background: var(--color-motherboard-green-soft);
+        border: 1.5px solid rgba(34, 197, 94, 0.42);
         border-radius: $radius-lg;
         padding: 18px 22px;
         margin-bottom: 24px;
@@ -34,7 +34,7 @@
             display: flex;
             align-items: center;
             gap: 14px;
-            color: #065f46;
+            color: var(--color-motherboard-green-dark);
 
             strong {
                 display: block;
@@ -69,7 +69,7 @@
 
 .emi-plan-card {
     background: $bg-surface;
-    border: 2px solid $border-cool;
+    border: 1px solid $border-light;
     border-radius: $radius-lg;
     padding: 26px;
     box-shadow: $shadow-md;
@@ -112,7 +112,7 @@
             display: block;
             font-size: 0.78rem;
             font-weight: 800;
-            color: $color-aqua;
+            color: var(--color-motherboard-green-dark);
         }
 
         strong {
@@ -155,8 +155,8 @@
     gap: 10px;
 
     &.is-paid {
-        background: #ecfdf5;
-        border-color: #6ee7b7;
+        background: var(--color-motherboard-green-soft);
+        border-color: rgba(34, 197, 94, 0.42);
     }
 
     &.is-overdue {
@@ -201,7 +201,7 @@
     &__paid-meta {
         margin-top: auto;
         font-size: 0.82rem;
-        color: #065f46;
+        color: var(--color-motherboard-green-dark);
         display: flex;
         flex-direction: column;
         gap: 6px;
@@ -211,7 +211,7 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        color: #15803d;
+        color: var(--color-motherboard-green-dark);
         font-weight: 800;
         text-decoration: underline;
     }
@@ -227,8 +227,7 @@
     position: fixed;
     inset: 0;
     z-index: 120;
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(5px);
+    background: rgba(16, 36, 58, 0.45);
     display: grid;
     place-items: center;
     padding: 16px;
@@ -239,7 +238,7 @@
     max-width: 440px;
     background: $bg-surface;
     border-radius: $radius-lg;
-    border: 2px solid $border-cool;
+    border: 1px solid $border-light;
     padding: 24px;
     box-shadow: $shadow-lg;
 
